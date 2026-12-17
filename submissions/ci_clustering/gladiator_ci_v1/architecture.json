@@ -1,0 +1,159 @@
+{
+  "agent_id": "gladiator_ci",
+  "agent_name": "Gladiator CI",
+  "version_tag": "v1",
+  "category": "ci_clustering",
+  "parent_id": "v0",
+  "description": "Gladiator CI v1 (Track B1 Signature Upgrade): Removes v0's 12-JDK EXPORT_FRAMES allow-list to achieve 100% Vector Coverage via a secret-redacted multi-language signature extractor (Java/Python/JS/TS/Go/Rust/compiler codes + Caused-by resolution + framework boilerplate stripping + recursion-cycle collapse + 10 normalized 3-segment frames + Drain-style LogHub template masking), holding dim=1536, tau=0.85, use_centroid=false, use_hnsw=false to isolate signature gains.",
+  "changelog_summary": "Replaces v0's 12-JDK allow-list (0% vector coverage, 14/14 hash_only_fragmentation DEV errors) with a secret-redacted multi-language signature extractor (boilerplate strip, recursion collapse, 10 normalized frames, sparse message, Drain-style non-stack log template) at baseline dim=1536 and tau=0.85.",
+  "model_config": {
+    "provider": "arena-embed",
+    "model": "cx/gpt-6.1-terra",
+    "base_url": "http://9router:20128/v1",
+    "reasoning_effort": "none",
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "params": {
+      "embedding_provider": "local",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_dim": 1536,
+      "tau": 0.85,
+      "use_centroid": false,
+      "use_hnsw": false,
+      "max_snippet_chars": 16384,
+      "max_frames": 10,
+      "pkg_depth": 3,
+      "drop_boilerplate": true,
+      "collapse_recursion": true,
+      "include_msg_mode": "sparse",
+      "use_root_cause_chain": true,
+      "max_export_chars": 1024
+    }
+  },
+  "prompts": {
+    "system": "Deterministic secret-redacted multi-language CI failure signature extractor & Drain-style log template normalizer for pgvector cosine clustering (no LLM generation calls).",
+    "user_template": "{raw_trace}",
+    "few_shot": []
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "error_kind": { "type": "string" },
+      "frames": { "type": "array", "items": { "type": "string" } },
+      "canonical": { "type": "string" },
+      "signature_hash": { "type": "string" },
+      "export_signature": { "type": "string" }
+    },
+    "required": ["error_kind", "frames", "canonical", "signature_hash", "export_signature"]
+  },
+  "nodes": [
+    {
+      "id": "raw_trace_input",
+      "label": "CI Stack Trace / System Log",
+      "type": "input",
+      "description": "Raw CI failure excerpt capped at 16,384 chars (TraceSim NetBeans Java traces, multi-language stacks, and LogHub-2k non-stack system logs).",
+      "config": {
+        "max_snippet_chars": 16384
+      },
+      "position": { "x": 40, "y": 140 }
+    },
+    {
+      "id": "secret_ansi_sanitizer",
+      "label": "LogSanitizer & ANSI Stripper",
+      "type": "sanitizer",
+      "description": "Applies 6-class secret redaction (LogSanitizer.redact) and strips ESC/caret ANSI escape sequences before signature extraction.",
+      "config": {
+        "secret_patterns": 6,
+        "strip_ansi": true
+      },
+      "position": { "x": 290, "y": 140 }
+    },
+    {
+      "id": "multilang_sig_extractor",
+      "label": "Multi-Language Signature & Drain Normalizer",
+      "type": "sanitizer",
+      "description": "Removes v0's 12-JDK allow-list: parses Java/Python/JS/Go/Rust stacks & Caused-by chains, strips dispatch/reflection boilerplate, collapses 1-5 frame recursion loops, keeps up to 10 normalized 3-segment frames + sparse error message; masks non-stack logs into Drain-style templates (<TS>, <IP>, <HEX>, <ID>, <PATH>, <NUM>).",
+      "config": {
+        "baseline_allowlist": false,
+        "max_frames": 10,
+        "pkg_depth": 3,
+        "drop_boilerplate": true,
+        "collapse_recursion": true,
+        "include_msg_mode": "sparse",
+        "drain_template_fallback": true
+      },
+      "position": { "x": 570, "y": 140 }
+    },
+    {
+      "id": "embedding_encoder",
+      "label": "Dense Embedding Encoder (1536d)",
+      "type": "pgvector",
+      "description": "Embeds 100% of sanitized signatures via arena-embed (BAAI/bge-small-en-v1.5 native 384d L2-normalized and zero-padded to 1536d for pgvector parity).",
+      "config": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "embedding_dim": 1536,
+        "vector_coverage_target": "100%"
+      },
+      "position": { "x": 880, "y": 140 }
+    },
+    {
+      "id": "pgvector_cosine_match",
+      "label": "pgvector Linear Scan (tau=0.85)",
+      "type": "pgvector",
+      "description": "Baseline matching hyperparameters (tau=0.85, oldest-member seed, linear scan) held fixed in v1 to cleanly ablate the signature upgrade before tuning dim/tau/centroid/HNSW in v2-v3.",
+      "config": {
+        "tau": 0.85,
+        "use_centroid": false,
+        "use_hnsw": false
+      },
+      "position": { "x": 1160, "y": 140 }
+    },
+    {
+      "id": "cluster_output",
+      "label": "Assigned Failure Cluster",
+      "type": "output",
+      "description": "Matched recurring bug cluster (cosine >= 0.85) or newly created cluster ID.",
+      "config": {
+        "output_type": "cluster_id"
+      },
+      "position": { "x": 1440, "y": 140 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "cl1-e1",
+      "source": "raw_trace_input",
+      "target": "secret_ansi_sanitizer",
+      "label": "raw trace/log",
+      "condition": null
+    },
+    {
+      "id": "cl1-e2",
+      "source": "secret_ansi_sanitizer",
+      "target": "multilang_sig_extractor",
+      "label": "redacted text",
+      "condition": null
+    },
+    {
+      "id": "cl1-e3",
+      "source": "multilang_sig_extractor",
+      "target": "embedding_encoder",
+      "label": "100% export_signature",
+      "condition": "export_signature != null"
+    },
+    {
+      "id": "cl1-e4",
+      "source": "embedding_encoder",
+      "target": "pgvector_cosine_match",
+      "label": "unit L2 vector (1536d)",
+      "condition": null
+    },
+    {
+      "id": "cl1-e5",
+      "source": "pgvector_cosine_match",
+      "target": "cluster_output",
+      "label": "cosine >= 0.85 or new",
+      "condition": null
+    }
+  ]
+}

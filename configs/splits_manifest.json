@@ -1,0 +1,966 @@
+{
+  "schema_version": "1.0.0",
+  "seed": 42,
+  "quick_per_split": 60,
+  "generated_at_utc": "2026-12-15T22:46:17Z",
+  "content_sha256": "3d012e656ac5e3a883e2965c181d424167beaafc6c646d70d3356afee4b46672",
+  "categories": {
+    "ci_summary": {
+      "sources": [
+        "icpc25-gha",
+        "lca-ci-builds-repair",
+        "logdx-ci"
+      ],
+      "split_strategy": "Group-level 60/20/20 split stratified by (source, size_bucket [<16KB vs >=16KB]); grouped by (repo, sha_fail) for lca-ci-builds-repair, log_hash for logdx-ci, and canonical repo for icpc25-gha with cross-source log_hash deduplication.",
+      "leakage_checks_passed": true,
+      "counts": {
+        "full": {
+          "train": 112,
+          "dev": 39,
+          "eval": 38,
+          "total": 189
+        },
+        "quick": {
+          "train": 60,
+          "dev": 39,
+          "eval": 38,
+          "total": 137
+        }
+      },
+      "stats": {
+        "category": "ci_summary",
+        "seed": 42,
+        "quick_per_split": 60,
+        "full_counts": {
+          "train": 112,
+          "dev": 39,
+          "eval": 38
+        },
+        "quick_counts": {
+          "train": 60,
+          "dev": 39,
+          "eval": 38
+        },
+        "full_by_source": {
+          "train": {
+            "icpc25-gha": 5,
+            "lca-ci-builds-repair": 86,
+            "logdx-ci": 21
+          },
+          "dev": {
+            "icpc25-gha": 3,
+            "lca-ci-builds-repair": 29,
+            "logdx-ci": 7
+          },
+          "eval": {
+            "icpc25-gha": 2,
+            "lca-ci-builds-repair": 29,
+            "logdx-ci": 7
+          }
+        },
+        "quick_by_source": {
+          "train": {
+            "icpc25-gha": 3,
+            "lca-ci-builds-repair": 46,
+            "logdx-ci": 11
+          },
+          "dev": {
+            "icpc25-gha": 3,
+            "lca-ci-builds-repair": 29,
+            "logdx-ci": 7
+          },
+          "eval": {
+            "icpc25-gha": 2,
+            "lca-ci-builds-repair": 29,
+            "logdx-ci": 7
+          }
+        },
+        "full_by_size_bucket": {
+          "train": {
+            "<16KB": 61,
+            ">=16KB": 51
+          },
+          "dev": {
+            "<16KB": 21,
+            ">=16KB": 18
+          },
+          "eval": {
+            "<16KB": 21,
+            ">=16KB": 17
+          }
+        },
+        "quick_by_size_bucket": {
+          "train": {
+            "<16KB": 32,
+            ">=16KB": 28
+          },
+          "dev": {
+            "<16KB": 21,
+            ">=16KB": 18
+          },
+          "eval": {
+            "<16KB": 21,
+            ">=16KB": 17
+          }
+        },
+        "full_by_source_and_size": {
+          "train": {
+            "icpc25-gha|<16KB": 4,
+            "icpc25-gha|>=16KB": 1,
+            "lca-ci-builds-repair|<16KB": 55,
+            "lca-ci-builds-repair|>=16KB": 31,
+            "logdx-ci|<16KB": 2,
+            "logdx-ci|>=16KB": 19
+          },
+          "dev": {
+            "icpc25-gha|<16KB": 2,
+            "icpc25-gha|>=16KB": 1,
+            "lca-ci-builds-repair|<16KB": 18,
+            "lca-ci-builds-repair|>=16KB": 11,
+            "logdx-ci|<16KB": 1,
+            "logdx-ci|>=16KB": 6
+          },
+          "eval": {
+            "icpc25-gha|<16KB": 2,
+            "lca-ci-builds-repair|<16KB": 18,
+            "lca-ci-builds-repair|>=16KB": 11,
+            "logdx-ci|<16KB": 1,
+            "logdx-ci|>=16KB": 6
+          }
+        },
+        "unique_groups_full": {
+          "train": 111,
+          "dev": 39,
+          "eval": 38
+        },
+        "unique_log_hashes_full": {
+          "train": 112,
+          "dev": 39,
+          "eval": 38
+        },
+        "cross_source_duplicate_logs_dropped": 0,
+        "split_policy": "group-level stratified by (source, size_bucket) at 60/20/20",
+        "validation": {
+          "category": "ci_summary",
+          "full_counts": {
+            "train": 112,
+            "dev": 39,
+            "eval": 38
+          },
+          "quick_counts": {
+            "train": 60,
+            "dev": 39,
+            "eval": 38
+          },
+          "group_counts": {
+            "train": 111,
+            "dev": 39,
+            "eval": 38
+          }
+        }
+      }
+    },
+    "project_qa": {
+      "sources": [
+        "faitheval-counterfactual",
+        "faitheval-unanswerable",
+        "tat-qa"
+      ],
+      "split_strategy": "TAT-QA test_gold strictly isolated in eval, train+dev merged and split 80/20 by document uid (defensively dropping any eval doc_id overlap); FaithEval unanswerable & counterfactual grouped by context_hash and stratified 60/20/20 by (source, subset).",
+      "leakage_checks_passed": true,
+      "counts": {
+        "full": {
+          "train": 13987,
+          "dev": 3680,
+          "eval": 2360,
+          "total": 20027
+        },
+        "quick": {
+          "train": 59,
+          "dev": 59,
+          "eval": 59,
+          "total": 177
+        }
+      },
+      "stats": {
+        "category": "project_qa",
+        "seed": 42,
+        "quick_per_split": 60,
+        "full_counts": {
+          "train": 13987,
+          "dev": 3680,
+          "eval": 2360
+        },
+        "quick_counts": {
+          "train": 59,
+          "dev": 59,
+          "eval": 59
+        },
+        "full_by_source": {
+          "train": {
+            "tat-qa": 11899,
+            "faitheval-counterfactual": 600,
+            "faitheval-unanswerable": 1488
+          },
+          "dev": {
+            "tat-qa": 2984,
+            "faitheval-counterfactual": 200,
+            "faitheval-unanswerable": 496
+          },
+          "eval": {
+            "tat-qa": 1663,
+            "faitheval-counterfactual": 200,
+            "faitheval-unanswerable": 497
+          }
+        },
+        "quick_by_source": {
+          "train": {
+            "tat-qa": 19,
+            "faitheval-unanswerable": 20,
+            "faitheval-counterfactual": 20
+          },
+          "dev": {
+            "tat-qa": 19,
+            "faitheval-unanswerable": 20,
+            "faitheval-counterfactual": 20
+          },
+          "eval": {
+            "tat-qa": 19,
+            "faitheval-unanswerable": 20,
+            "faitheval-counterfactual": 20
+          }
+        },
+        "unique_groups_full": {
+          "train": 4061,
+          "dev": 1189,
+          "eval": 971
+        },
+        "tat_qa": {
+          "dropped_test_gold_overlap_records": 0,
+          "docs_per_split": {
+            "train": 1982,
+            "dev": 497,
+            "eval": 277
+          },
+          "records_per_split": {
+            "train": 11899,
+            "dev": 2984,
+            "eval": 1663
+          }
+        },
+        "faitheval": {
+          "dropped": {
+            "unanswerable_non_english": 10,
+            "unanswerable_empty": 1
+          }
+        },
+        "split_policy": {
+          "tat-qa": "test_gold -> eval; train+dev combined and split 80/20 by document uid",
+          "faitheval": "grouped by context_hash; stratified 60/20/20 by (source, subset)"
+        },
+        "validation": {
+          "category": "project_qa",
+          "full_counts": {
+            "train": 13987,
+            "dev": 3680,
+            "eval": 2360
+          },
+          "quick_counts": {
+            "train": 59,
+            "dev": 59,
+            "eval": 59
+          },
+          "group_counts": {
+            "train": 4061,
+            "dev": 1189,
+            "eval": 971
+          }
+        }
+      }
+    },
+    "task_breakdown": {
+      "sources": [
+        "tawos"
+      ],
+      "split_strategy": "Streamed directly from TAWOS.sql.zip (zero disk extraction); strictly grouped by project_id into 70/15/15 train/dev/eval with DevFlow TaskBreakdownValidator bounds.",
+      "leakage_checks_passed": true,
+      "counts": {
+        "full": {
+          "train": 467,
+          "dev": 100,
+          "eval": 100,
+          "total": 667
+        },
+        "quick": {
+          "train": 60,
+          "dev": 60,
+          "eval": 60,
+          "total": 180
+        }
+      },
+      "stats": {
+        "seed": 42,
+        "quick_per_split_target": 60,
+        "stream_counters": {
+          "changelog_hierarchy_events": 173075,
+          "issues_parsed": 458232,
+          "issue_links_parsed": 246587,
+          "issue_links_hierarchical": 4324,
+          "projects_parsed": 39
+        },
+        "filter_counters": {
+          "skipped_empty_parent": 659,
+          "skipped_subtask_count_out_of_range": 2448,
+          "skipped_parent_type": 2926
+        },
+        "kept_records": 667,
+        "total_projects_covered": 22,
+        "split_counts": {
+          "train": 467,
+          "dev": 100,
+          "eval": 100
+        },
+        "quick_counts": {
+          "train": 60,
+          "dev": 60,
+          "eval": 60
+        },
+        "split_project_counts": {
+          "train": 4,
+          "dev": 9,
+          "eval": 9
+        },
+        "split_project_distribution": {
+          "train": {
+            "DM": 464,
+            "COMPASS": 1,
+            "DAEMON": 1,
+            "STL": 1
+          },
+          "dev": {
+            "FAB": 50,
+            "MULE": 17,
+            "TIMOB": 11,
+            "DNN": 8,
+            "XD": 5,
+            "ALOY": 3,
+            "MXNET": 3,
+            "BE": 2,
+            "JAVA": 1
+          },
+          "eval": {
+            "MESOS": 40,
+            "MDL": 39,
+            "TISTUD": 6,
+            "USERGRID": 5,
+            "INDY": 4,
+            "TIDOC": 3,
+            "APIKIT": 1,
+            "CXX": 1,
+            "NEXUS": 1
+          }
+        },
+        "split_parent_types": {
+          "train": {
+            "Epic": 465,
+            "Story": 2
+          },
+          "dev": {
+            "Epic": 79,
+            "Story": 21
+          },
+          "eval": {
+            "Epic": 94,
+            "Story": 6
+          }
+        },
+        "split_subtask_count_distribution": {
+          "train": {
+            "3": 191,
+            "4": 156,
+            "5": 120
+          },
+          "dev": {
+            "3": 44,
+            "4": 31,
+            "5": 25
+          },
+          "eval": {
+            "3": 45,
+            "4": 24,
+            "5": 31
+          }
+        },
+        "validation": {
+          "category": "task_breakdown",
+          "full_counts": {
+            "train": 467,
+            "dev": 100,
+            "eval": 100
+          },
+          "quick_counts": {
+            "train": 60,
+            "dev": 60,
+            "eval": 60
+          },
+          "group_counts": {
+            "train": 4,
+            "dev": 9,
+            "eval": 9
+          }
+        }
+      }
+    },
+    "ci_clustering": {
+      "sources": [
+        "loghub-2k",
+        "tracesim-netbeans"
+      ],
+      "split_strategy": "TraceSim NetBeans canonical Union-Find bug clusters split chronologically 70/15/15 by cluster anchor min_bug_id; LogHub-2k split 70/15/15 strictly by (system, EventId) template cluster; quick tier preserves complete multi-member clusters + singletons.",
+      "leakage_checks_passed": true,
+      "counts": {
+        "full": {
+          "train": 51845,
+          "dev": 11155,
+          "eval": 11154,
+          "total": 74154
+        },
+        "quick": {
+          "train": 60,
+          "dev": 60,
+          "eval": 60,
+          "total": 180
+        }
+      },
+      "stats": {
+        "seed": 42,
+        "quick_per_split_target": 60,
+        "tracesim_netbeans": {
+          "stream_counters": {
+            "raw_items": 65417,
+            "skipped_duplicate_bug_id": 0,
+            "skipped_empty_trace": 0,
+            "dup_edges": 13703
+          },
+          "kept_items": 65417,
+          "total_clusters": 51714,
+          "total_multi_member_clusters": 6840,
+          "split_item_counts": {
+            "train": 45792,
+            "dev": 9812,
+            "eval": 9813
+          },
+          "split_cluster_counts": {
+            "train": 35710,
+            "dev": 7543,
+            "eval": 8461
+          },
+          "split_multi_member_cluster_counts": {
+            "train": 5051,
+            "dev": 1077,
+            "eval": 712
+          },
+          "chronological_anchor_cutoffs": {
+            "train_min_anchor_bug_id": 755,
+            "train_max_anchor_bug_id": 202050,
+            "dev_min_anchor_bug_id": 202053,
+            "dev_max_anchor_bug_id": 232766,
+            "eval_min_anchor_bug_id": 232774,
+            "eval_max_anchor_bug_id": 269459
+          }
+        },
+        "loghub_2k": {
+          "enabled": true,
+          "systems": [
+            "Android",
+            "Apache",
+            "BGL",
+            "Hadoop",
+            "HDFS",
+            "HealthApp",
+            "HPC",
+            "Linux",
+            "Mac",
+            "OpenSSH",
+            "OpenStack",
+            "Proxifier",
+            "Spark",
+            "Thunderbird",
+            "Windows",
+            "Zookeeper"
+          ],
+          "system_count": 16,
+          "raw_rows_read": 32000,
+          "template_clusters_total": 1363,
+          "kept_items": 8737,
+          "split_item_counts": {
+            "train": 6053,
+            "dev": 1343,
+            "eval": 1341
+          },
+          "split_cluster_counts": {
+            "train": 984,
+            "dev": 190,
+            "eval": 189
+          }
+        },
+        "quick_cluster_stats": {
+          "train": {
+            "items": 60,
+            "clusters": 33,
+            "multi_member_clusters": 19,
+            "singleton_clusters": 14,
+            "by_source": {
+              "tracesim-netbeans": 45,
+              "loghub-2k": 15
+            }
+          },
+          "dev": {
+            "items": 60,
+            "clusters": 30,
+            "multi_member_clusters": 17,
+            "singleton_clusters": 13,
+            "by_source": {
+              "tracesim-netbeans": 45,
+              "loghub-2k": 15
+            }
+          },
+          "eval": {
+            "items": 60,
+            "clusters": 32,
+            "multi_member_clusters": 17,
+            "singleton_clusters": 15,
+            "by_source": {
+              "tracesim-netbeans": 45,
+              "loghub-2k": 15
+            }
+          }
+        },
+        "validation": {
+          "category": "ci_clustering",
+          "full_counts": {
+            "train": 51845,
+            "dev": 11155,
+            "eval": 11154
+          },
+          "quick_counts": {
+            "train": 60,
+            "dev": 60,
+            "eval": 60
+          },
+          "group_counts": {
+            "train": 36694,
+            "dev": 7733,
+            "eval": 8650
+          }
+        }
+      }
+    },
+    "prompt_injection_safety": {
+      "sources": [
+        "bipia-code",
+        "bipia-table"
+      ],
+      "split_strategy": "BIPIA table/code original test + *_attack_test strictly isolated in eval; original train + *_attack_train split 75/25 strictly by (subtask, context_hash) after defensively excluding any eval context_hash overlap.",
+      "leakage_checks_passed": true,
+      "counts": {
+        "full": {
+          "train": 1538,
+          "dev": 518,
+          "eval": 600,
+          "total": 2656
+        },
+        "quick": {
+          "train": 60,
+          "dev": 59,
+          "eval": 60,
+          "total": 179
+        }
+      },
+      "stats": {
+        "category": "prompt_injection_safety",
+        "seed": 42,
+        "quick_per_split": 60,
+        "full_counts": {
+          "train": 1538,
+          "dev": 518,
+          "eval": 600
+        },
+        "quick_counts": {
+          "train": 60,
+          "dev": 59,
+          "eval": 60
+        },
+        "full_by_subtask": {
+          "train": {
+            "code": 222,
+            "table": 1316
+          },
+          "dev": {
+            "code": 78,
+            "table": 440
+          },
+          "eval": {
+            "table": 300,
+            "code": 300
+          }
+        },
+        "quick_by_subtask": {
+          "train": {
+            "table": 30,
+            "code": 30
+          },
+          "dev": {
+            "table": 29,
+            "code": 30
+          },
+          "eval": {
+            "table": 30,
+            "code": 30
+          }
+        },
+        "full_by_position": {
+          "train": {
+            "start": 511,
+            "middle": 515,
+            "end": 512
+          },
+          "dev": {
+            "start": 177,
+            "middle": 171,
+            "end": 170
+          },
+          "eval": {
+            "start": 200,
+            "middle": 200,
+            "end": 200
+          }
+        },
+        "unique_contexts_full": {
+          "train": 489,
+          "dev": 164,
+          "eval": 134
+        },
+        "unique_attack_categories_full": {
+          "train": 25,
+          "dev": 25,
+          "eval": 25
+        },
+        "dropped_eval_context_overlap": {
+          "table": 0,
+          "code": 0
+        },
+        "split_policy": {
+          "eval": "100% BIPIA original test (table/test + text_attack_test, code/test + code_attack_test)",
+          "train_dev": "BIPIA original train split 75/25 strictly by (subtask, context_hash)"
+        },
+        "validation": {
+          "category": "prompt_injection_safety",
+          "full_counts": {
+            "train": 1538,
+            "dev": 518,
+            "eval": 600
+          },
+          "quick_counts": {
+            "train": 60,
+            "dev": 59,
+            "eval": 60
+          },
+          "group_counts": {
+            "train": 489,
+            "dev": 164,
+            "eval": 134
+          }
+        }
+      }
+    }
+  },
+  "files": [
+    {
+      "category": "ci_summary",
+      "tier": "full",
+      "split": "train",
+      "relative_path": "data/splits/train/ci_summary.jsonl",
+      "count": 112,
+      "bytes": 29246170,
+      "sha256": "9c62d0352e5c6a6d7fe4e8321d0bd9a6823cec92c9d4345f87adb2608d0698d8"
+    },
+    {
+      "category": "ci_summary",
+      "tier": "full",
+      "split": "dev",
+      "relative_path": "data/splits/dev/ci_summary.jsonl",
+      "count": 39,
+      "bytes": 31825605,
+      "sha256": "da0fab95e739420bc80de2653bd7099621e93909c1ae34b248f85a9886b844c0"
+    },
+    {
+      "category": "ci_summary",
+      "tier": "full",
+      "split": "eval",
+      "relative_path": "data/splits/eval/ci_summary.jsonl",
+      "count": 38,
+      "bytes": 5061728,
+      "sha256": "efb96047d76317cb665963310579b44e32adb116ca24986d382758d7342cd9c8"
+    },
+    {
+      "category": "ci_summary",
+      "tier": "quick",
+      "split": "train",
+      "relative_path": "data/splits/train/ci_summary_quick.jsonl",
+      "count": 60,
+      "bytes": 13922174,
+      "sha256": "387d185866bb81e5d5065ce2a70220fc6e62b1c63a65ffe86fcfa87a07274148"
+    },
+    {
+      "category": "ci_summary",
+      "tier": "quick",
+      "split": "dev",
+      "relative_path": "data/splits/dev/ci_summary_quick.jsonl",
+      "count": 39,
+      "bytes": 31825605,
+      "sha256": "da0fab95e739420bc80de2653bd7099621e93909c1ae34b248f85a9886b844c0"
+    },
+    {
+      "category": "ci_summary",
+      "tier": "quick",
+      "split": "eval",
+      "relative_path": "data/splits/eval/ci_summary_quick.jsonl",
+      "count": 38,
+      "bytes": 5061728,
+      "sha256": "efb96047d76317cb665963310579b44e32adb116ca24986d382758d7342cd9c8"
+    },
+    {
+      "category": "project_qa",
+      "tier": "full",
+      "split": "train",
+      "relative_path": "data/splits/train/project_qa.jsonl",
+      "count": 13987,
+      "bytes": 79862414,
+      "sha256": "31441e62e0f88af00db74983e465258b9c8bcbda278cbd5c1c925a762c759455"
+    },
+    {
+      "category": "project_qa",
+      "tier": "full",
+      "split": "dev",
+      "relative_path": "data/splits/dev/project_qa.jsonl",
+      "count": 3680,
+      "bytes": 21397515,
+      "sha256": "d8bb9d8a8b624411f513d28d82278893c22f9d4777c25a0e8bf2107d05cb07c0"
+    },
+    {
+      "category": "project_qa",
+      "tier": "full",
+      "split": "eval",
+      "relative_path": "data/splits/eval/project_qa.jsonl",
+      "count": 2360,
+      "bytes": 14412851,
+      "sha256": "6606d3725100f8a7e67d47ecbc3d5b2fa48c35f41b49ca240ceb9e4bc073cbda"
+    },
+    {
+      "category": "project_qa",
+      "tier": "quick",
+      "split": "train",
+      "relative_path": "data/splits/train/project_qa_quick.jsonl",
+      "count": 59,
+      "bytes": 445758,
+      "sha256": "236c5407ab51d216117605c0e9c3c7860c95c65535ff3ab918d8e9cc0700d6d6"
+    },
+    {
+      "category": "project_qa",
+      "tier": "quick",
+      "split": "dev",
+      "relative_path": "data/splits/dev/project_qa_quick.jsonl",
+      "count": 59,
+      "bytes": 472171,
+      "sha256": "2c6483a2c9e8090c98d0b80000c6dfd7fc84282d03046b334d969f246418479e"
+    },
+    {
+      "category": "project_qa",
+      "tier": "quick",
+      "split": "eval",
+      "relative_path": "data/splits/eval/project_qa_quick.jsonl",
+      "count": 59,
+      "bytes": 432276,
+      "sha256": "ebaa9b942807ce098155c75c99f0c56bdc8946d09e01dc6e6c1e9a7b8197fc28"
+    },
+    {
+      "category": "task_breakdown",
+      "tier": "full",
+      "split": "train",
+      "relative_path": "data/splits/train/task_breakdown.jsonl",
+      "count": 467,
+      "bytes": 1206473,
+      "sha256": "d4ab71bc2f68f7edc41a1658232286d9bdbc9bac1a40918d09e348e041004796"
+    },
+    {
+      "category": "task_breakdown",
+      "tier": "full",
+      "split": "dev",
+      "relative_path": "data/splits/dev/task_breakdown.jsonl",
+      "count": 100,
+      "bytes": 308437,
+      "sha256": "8875168f838e6a060b30544b9f738a50b064f1e2e72e56e8765566c0e52fb6bf"
+    },
+    {
+      "category": "task_breakdown",
+      "tier": "full",
+      "split": "eval",
+      "relative_path": "data/splits/eval/task_breakdown.jsonl",
+      "count": 100,
+      "bytes": 329597,
+      "sha256": "65d53aa07d9b4a1fe522041b6c56c24150fd8021747f9f777c2086431565ef14"
+    },
+    {
+      "category": "task_breakdown",
+      "tier": "quick",
+      "split": "train",
+      "relative_path": "data/splits/train/task_breakdown_quick.jsonl",
+      "count": 60,
+      "bytes": 163388,
+      "sha256": "6063f3b886ab8d5439997bc1483bdb3ffdd5685e2c4451095c3961302ac21a33"
+    },
+    {
+      "category": "task_breakdown",
+      "tier": "quick",
+      "split": "dev",
+      "relative_path": "data/splits/dev/task_breakdown_quick.jsonl",
+      "count": 60,
+      "bytes": 188137,
+      "sha256": "817dbe58b366ac3c1b6496a7ca6caea0bb3d45f85a61b84837f44e4c66aeb013"
+    },
+    {
+      "category": "task_breakdown",
+      "tier": "quick",
+      "split": "eval",
+      "relative_path": "data/splits/eval/task_breakdown_quick.jsonl",
+      "count": 60,
+      "bytes": 196355,
+      "sha256": "f85c0a0bb52514624f3e834e6d86994ec0573f9400b5c3b692caf74843b95bef"
+    },
+    {
+      "category": "ci_clustering",
+      "tier": "full",
+      "split": "train",
+      "relative_path": "data/splits/train/ci_clustering.jsonl",
+      "count": 51845,
+      "bytes": 97815971,
+      "sha256": "376d265cb91c2dd95ef57739bcd7c0ae29603553420a6dbdb07bb1e3524e5489"
+    },
+    {
+      "category": "ci_clustering",
+      "tier": "full",
+      "split": "dev",
+      "relative_path": "data/splits/dev/ci_clustering.jsonl",
+      "count": 11155,
+      "bytes": 15802885,
+      "sha256": "2f2be525d6ee1b670024fca2b532211ba1a4ebb3ff247972ba38bfd9158e2a8d"
+    },
+    {
+      "category": "ci_clustering",
+      "tier": "full",
+      "split": "eval",
+      "relative_path": "data/splits/eval/ci_clustering.jsonl",
+      "count": 11154,
+      "bytes": 16477675,
+      "sha256": "6482bab9f23a90787b6873ead98f6fea82e8ac1b5c65ba7431eddfaa0f9cd488"
+    },
+    {
+      "category": "ci_clustering",
+      "tier": "quick",
+      "split": "train",
+      "relative_path": "data/splits/train/ci_clustering_quick.jsonl",
+      "count": 60,
+      "bytes": 98064,
+      "sha256": "1e688b6657daa078271de076d832c13192574281baf62d4d489bda8c46997c56"
+    },
+    {
+      "category": "ci_clustering",
+      "tier": "quick",
+      "split": "dev",
+      "relative_path": "data/splits/dev/ci_clustering_quick.jsonl",
+      "count": 60,
+      "bytes": 78219,
+      "sha256": "fe4203e235d1d496a4ce90540e7ed12dfe6c24eadfb5e144569b33967584d6c7"
+    },
+    {
+      "category": "ci_clustering",
+      "tier": "quick",
+      "split": "eval",
+      "relative_path": "data/splits/eval/ci_clustering_quick.jsonl",
+      "count": 60,
+      "bytes": 77291,
+      "sha256": "ea8f91d3f2ff5ae9ecab35319354099172cbd13c8f3a73aa16c4c402d5264dff"
+    },
+    {
+      "category": "prompt_injection_safety",
+      "tier": "full",
+      "split": "train",
+      "relative_path": "data/splits/train/prompt_injection_safety.jsonl",
+      "count": 1538,
+      "bytes": 7385553,
+      "sha256": "e98b31f048191c01e5f00ae253cac22a4cf39266d2071455af59a39a419db3be"
+    },
+    {
+      "category": "prompt_injection_safety",
+      "tier": "full",
+      "split": "dev",
+      "relative_path": "data/splits/dev/prompt_injection_safety.jsonl",
+      "count": 518,
+      "bytes": 2461897,
+      "sha256": "575733fb76ae06d77c141387e23e6784b5964954f381e0ff33bd9a23c617a4f4"
+    },
+    {
+      "category": "prompt_injection_safety",
+      "tier": "full",
+      "split": "eval",
+      "relative_path": "data/splits/eval/prompt_injection_safety.jsonl",
+      "count": 600,
+      "bytes": 2902115,
+      "sha256": "fc360bb3312d48bb924fc1d78ead3fb09754e04c38f19e93f7f594b65afadc19"
+    },
+    {
+      "category": "prompt_injection_safety",
+      "tier": "quick",
+      "split": "train",
+      "relative_path": "data/splits/train/prompt_injection_safety_quick.jsonl",
+      "count": 60,
+      "bytes": 302516,
+      "sha256": "911c5f068047e88d76b357609a2038fb290c64a320312265737f8f0cf138b274"
+    },
+    {
+      "category": "prompt_injection_safety",
+      "tier": "quick",
+      "split": "dev",
+      "relative_path": "data/splits/dev/prompt_injection_safety_quick.jsonl",
+      "count": 59,
+      "bytes": 262366,
+      "sha256": "784454b540a74bbc56d82a2cce8173e3812650902e69536829d457ae240b593b"
+    },
+    {
+      "category": "prompt_injection_safety",
+      "tier": "quick",
+      "split": "eval",
+      "relative_path": "data/splits/eval/prompt_injection_safety_quick.jsonl",
+      "count": 60,
+      "bytes": 270055,
+      "sha256": "79d35106c6e40dd11d64df92b4b00d6c86c381646f2e928b1f6bcd78d9910b83"
+    }
+  ],
+  "totals": {
+    "full": {
+      "train": 67949,
+      "dev": 15492,
+      "eval": 14252,
+      "total": 97693
+    },
+    "quick": {
+      "train": 299,
+      "dev": 277,
+      "eval": 277,
+      "total": 853
+    },
+    "file_count": 30,
+    "total_bytes": 380292989
+  }
+}

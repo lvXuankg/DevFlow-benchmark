@@ -1,0 +1,46 @@
+blind_id,sample_id,stratum,has_candidate_output,input_preview,candidate_output,human_score_1_5,human_binary_pass,notes
+TKB-001,tawos::FAB-12758,tawos|subtasks=4,false,"Idemix - Improve Test Coverage
+
+The goal of this epic is to improve test coverage of the idemix and related packages.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-002,tawos::FAB-1300,tawos|subtasks=4,false,"Provide metrics for the common orderer service endpoints
+
+In order to assess the health of the ordering service, we should expose basic metrics about the state of the ordering network like number of clients connected, transaction rates, chains and chain heights, etc.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-003,tawos::MULE-11787,tawos|subtasks=3,false,"SDK OAuth support
+
+Tracks the effort related to supporting extensions which use OAuth as an authentication method",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-004,tawos::FAB-8461,tawos|subtasks=5,false,"[CI] - Create CI process document for each repository
+
+document CI process for each repository. Each .md file should explain the below process for each repository   * What jobs we trigger on verify and merge   * What tests   * On what platforms   * Build tool versions   * how to re-trigger failed jobs   * Where to post questions   * release process if applicable!    Above process is applicable for each repository we run in hyperledger CI server.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-005,tawos::FAB-14334,tawos|subtasks=5,false,"Token (base support) - Non-fungible tokens
+
+This epic relates to supporting non-fungible tokens on FabToken.    Initial design for the non-fungible tokens can be found here:   https://docs.google.com/presentation/d/19F1WIm11NX8rdIX6C0pS_lxtOLvFM9ybGGz_rhpSWKo/edit    We aim at providing the following functionalities:  * Issue  * Transfer  * Redeem  * List",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-006,tawos::FAB-11735,tawos|subtasks=3,false,"As a chaincode client using key-level endorsement policies, I want the underlying ledger infrastructure to support key-level endorsement policies
+
+Acceptance criteria:  Ledger layer can support key-level endorsement policies in endorsement path and validation/commit path.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-007,tawos::FAB-12038,tawos|subtasks=3,false,"Controls over private data to satisfy GDPR
+
+Storing data on a blockchain is often in contradiction to basic GDPR requirements, which require a user/client/participant to be able to request deletion of their data.    In Fabric, private data partly addresses this issue, as it allows to only store hashes of the actual transaction read/write set on the ledger and keep the actual data in SideDB. However, the control over how long this data is kept is limited (BlockToLive) and there is no facility to delete specific private data on request from all stores (TransientDB, SideDB, WriteSet Cache).    The goal of this epic is to address this issue and allow targeted deletion of private data from all caches/stores, including from internal db log files as mentioned in FAB-15536.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-008,tawos::MULE-14479,tawos|subtasks=3,false,"Mule 4 - Monitoring
+
+This epics contains all related features that must be done in Mule 4 to enable proper monitoring of the runtime artifacts",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-009,tawos::DNN-3317,tawos|subtasks=5,false,"Copy Subscription & Digest Notification from Social to Platorm
+
+We need to copy (not move) Subscription and Digest Notification from Evoq Social into the Platform. These APIs will in turn be used by Evoq Content and everyone else in community. Below are few components that needs to be copied over:  1) Tables along with Indexes  2) Stored Procedures  3) APIs (they should be in different namespace, e.g. Services\Subscriptions)  4) Scheduled Job  5) Admin UI  6) Client UI (where user clicks to subscribe a content)  7) WebAPI (if any)    Above is not the full list, there might be more (or less). The DB scripts should be written in such a way that they don't fail if the objects are already present - use IF NOT EXIST.    Smaller stories should be created once analysis is completed. This needs to be done as part of 7.2.0",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-010,tawos::FAB-131,tawos|subtasks=4,false,"A collection of build-system/image upgrades
+
+This Epic is used to combine a set of tasks/upgrades relating to the current build-system/image of Fabric.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-011,tawos::FAB-8794,tawos|subtasks=3,false,"Chaincode attribute-based access control using channel MSPs
+
+Being able to perform access control on the chaincode side on transaction creator's or other identities is needed in many cases. However it is frequently tedious for the chaincode developer to parse a serialised identity (e.g., the transaction creator's) and to check whether this identity fulfils certain properties. In fact, very often the developer would need to manually extract certain identity's properties, e.g., OU, O field of the certificate, ending up repeating the logic of MSP identity deserialisation and field extractor. At the same time, the developer cannot leverage MSP announcements on CRL updates that take place on the same channel.          This epic aims at offering to a Fabric chaincode the ability to perform (attribute-based) access policy evaluation using the respective channel's MSPs. It also aims at enhancing the existing MSP principal definition to support definition of ""attributes"", and of the MSPs implementation to account for the new type of principal. The proposed work aims at enhancing the 1.1 capabilities on attribute based authentication in that channel MSPs are used for deseriali ...[truncated]",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-012,tawos::TIMOB-26292,tawos|subtasks=3,false,"Windows: Switching to JsRT (Chakra) for better performance
+
+Peformance has been the issue on Windows for a long time. From what I observed, some basic JavaScript operations (like calling constructor, accessing properties and functions) against Titanium proxy objects are simply slow. For instance, creating 200 proxy objects on Windows (Titanium 7.4.0.GA) takes about 2 seconds on Windows locally for me.        We have been improving performance overall and have archived huge improvements like TIMOB-23637 but yet we can't keep up with other platforms regarding performance now, I am guessing that huge difference between other platforms (especially between iOS) is that the unavailability of JIT (Just In Time) compiler on our JavaScript engine. On Windows, JIT is not enabled because it is not available yet. It is huge disadvantage regarding performance.     So this is quite fundamental issue. In order to improve performance, we might want to consider developing JavaScriptCore JIT for Windows, or try switching to Chakra, a JavaScript engine which Microsoft developed, which should have JIT enabled and should provide much better performance unlike our custom JavaScriptCore po ...[truncated]",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-013,tawos::XD-1820,tawos|subtasks=5,false,"Have a state diagram that models the health of streams and jobs.
+
+Calculate the state of the stream based on the aggregation module states. Calculate the state of a job.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-014,tawos::DNN-9674,tawos|subtasks=4,false,"Page-Picker-Component-UI
+
+Develop UI for Page-Picker-Component   * CSS styling (Remove dynamic inline styles)  * Follows functionality discussed with George for partial selections   * Follows same component functionality already on auto.engage458.com",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+TKB-015,tawos::XD-3511,tawos|subtasks=4,false,"Support for Gemfire as module deployer
+
+As a user, I'd like to use {{Gemfire}} to orchestrate data pipelines using Spring Cloud Data Flow.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,

@@ -1,0 +1,129 @@
+services:
+  9router:
+    image: decolua/9router:latest
+    ports:
+      - "20128:20128"
+    environment:
+      DATA_DIR: /app/data
+      INITIAL_PASSWORD: ${NINEROUTER_INITIAL_PASSWORD:-arena9router2026}
+    volumes:
+      - 9router_data:/app/data
+    networks:
+      - arena-net
+    restart: unless-stopped
+
+  arena-db:
+    image: pgvector/pgvector:pg17
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: arena
+      POSTGRES_USER: arena
+      POSTGRES_PASSWORD: arena_dev_pass
+    volumes:
+      - arena_db_data:/var/lib/postgresql/data
+      - ./arena/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arena -d arena"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    networks:
+      - arena-net
+    restart: unless-stopped
+
+  arena-embed:
+    build: ./arena/embed
+    ports:
+      - "8101:8001"
+    environment:
+      FASTEMBED_CACHE_PATH: /app/cache
+      EMBED_MODEL_NAME: BAAI/bge-small-en-v1.5
+    volumes:
+      - embed_cache:/app/cache
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8001/health', timeout=3).status == 200 else 1)",
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+    networks:
+      - arena-net
+    restart: unless-stopped
+
+  arena-api:
+    build: ./arena/api
+    ports:
+      - "8100:8000"
+    environment:
+      DATABASE_URL: postgresql://arena:arena_dev_pass@arena-db:5432/arena
+      LLM_GATEWAY_URL: http://9router:20128/v1
+      LLM_GATEWAY_API_KEY: ${NINEROUTER_API_KEY:-9router-local-key}
+      LLM_DEFAULT_MODEL: ${NINEROUTER_DEFAULT_MODEL:-cx/gpt-6.1-terra}
+      LLM_JUDGE_MODEL: ${NINEROUTER_JUDGE_MODEL:-cx/gpt-6.1-terra}
+      LLM_JUDGE_REASONING_EFFORT: ${LLM_JUDGE_REASONING_EFFORT:-medium}
+      LLM_TIMEOUT_SECONDS: "90"
+      PYTHONPATH: /app
+      EMBEDDING_GATEWAY_URL: http://arena-embed:8001/v1
+      EMBEDDING_MODEL: BAAI/bge-small-en-v1.5
+      SEALED_EVAL_DIR: /app/sealed_eval
+      DEV_SPLIT_DIR: /app/data_dev
+      CORS_ORIGINS: http://localhost:5174,http://127.0.0.1:5174
+    volumes:
+      # SEALED EVAL VAULT: ONLY arena-api mounts eval data, strictly read-only.
+      - ./data/splits/eval:/app/sealed_eval:ro
+      - ./data/splits/dev:/app/data_dev:ro
+      - ./src:/app/src:ro
+      - ./submissions:/app/submissions:ro
+      - ./results:/app/results
+    depends_on:
+      arena-db:
+        condition: service_healthy
+      arena-embed:
+        condition: service_healthy
+      9router:
+        condition: service_started
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request, sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/api/health', timeout=3).status == 200 else 1)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+    networks:
+      - arena-net
+    restart: unless-stopped
+
+  arena-ui:
+    build: ./arena/ui
+    ports:
+      - "5174:5173"
+    environment:
+      VITE_API_BASE_URL: ""
+      VITE_PROXY_TARGET: http://arena-api:8000
+    depends_on:
+      arena-api:
+        condition: service_healthy
+    networks:
+      - arena-net
+    restart: unless-stopped
+
+volumes:
+  9router_data:
+  arena_db_data:
+  embed_cache:
+
+networks:
+  arena-net:
+    driver: bridge

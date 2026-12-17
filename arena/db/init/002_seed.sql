@@ -1,0 +1,11 @@
+-- =============================================================================
+-- DevFlow Agent Benchmark Arena — Clean Initial Database State (No Mock Seeds)
+-- =============================================================================
+-- Mock testing architectures and synthetic benchmark rows were intentionally
+-- removed so the Arena starts completely clean and registers ONLY real
+-- evaluated agent architectures.
+--
+-- Schema setup remains in 001_schema.sql.
+-- Real submissions (starting with `v0 — DevFlow Production Baseline`) are
+-- registered via `POST /api/submissions` and evaluated by the Scoring Engine.
+-- =============================================================================

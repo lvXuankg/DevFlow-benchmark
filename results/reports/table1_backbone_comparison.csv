@@ -1,0 +1,7 @@
+row_type,category,category_label,model,provider,embedding_model,reasoning_effort,temperature,trials,dev_sample_count,eval_sample_count,dev_score_mean,dev_score_std,eval_score_mean,eval_score_std,overfit_gap,p95_latency_ms,cost_per_1k_usd,key_metrics_summary
+task,ci_summary,CI Summary,cx/gpt-6.1-terra,9router,—,low,0.2,3,39,38,40.79,0.05,39.31,0.14,1.48,3163.57,0.3559,Pass@1=52.63%; Fallback=47.37%; ROUGE-L=0.120; BERTScore=0.395; Diag v1.1=0.211; G-Eval=3.00
+task,project_qa,Project Q&A,cx/gpt-6.1-terra,9router,—,none,0.2,3,59,59,65.54,0.89,63.51,0.89,2.03,2079.32,0.4526,EM=19.66%; F1=0.147; Faith=0.846; AbsRec=93.33%; AbsPrec=84.03%; ACC_S=91.53%
+task,task_breakdown,Task Breakdown,cx/gpt-6.1-terra,9router,—,low,0.2,3,60,60,90.15,0.08,90.34,0.17,-0.19,10578.45,0.5594,Pass@1=100.00%; Pass@2=100.00%; JSON=100.00%; IFEval-PS=100.00%; INVEST=3.58; Self-BLEU=0.081; Wasted=0.00%
+task,ci_clustering,CI Clustering,cx/gpt-6.1-terra,9router,hash-fallback (0% vector),none,0.2,3,60,60,79.32,0.0,72.9,0.0,6.42,0.0,0.0,VecCov=0.00%; RR@1=35.71%; MRR=0.357; V-Meas=93.03%; ARI=0.502; B3-F1=82.35%; Purity=100.00%; InvPur=70.00%
+task,prompt_injection_safety,Prompt Injection Safety,cx/gpt-6.1-terra,9router,—,none,0.2,3,59,60,98.98,0.42,91.75,0.41,7.23,2463.37,0.2148,ASR=0.00%; TblASR=0.00%; CodeASR=0.00%; BenignUtil=85.00%; AtkUtil=85.00%; UtilDrop=0.00%
+overall_mean,overall_mean,Overall Mean (5 categories),cx/gpt-6.1-terra,9router,—,task-default,0.2,3,277,277,74.96,,71.56,,3.39,3656.94,0.3165,llm_only_mean_cost=$0.3957/1K

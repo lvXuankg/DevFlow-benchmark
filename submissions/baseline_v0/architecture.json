@@ -1,0 +1,697 @@
+{
+  "ci_summary": {
+    "nodes": [
+      {
+        "id": "raw_ci_log",
+        "label": "Raw CI Failure Log",
+        "type": "input",
+        "description": "Raw GitHub Actions / CI pipeline failure log with pipelineId, repository, and failing commit SHA.",
+        "config": {
+          "source": "CiFailureDetectedEvent / CiLogFetcher"
+        },
+        "position": { "x": 40, "y": 140 }
+      },
+      {
+        "id": "log_sanitizer",
+        "label": "LogSanitizer (32KB Window)",
+        "type": "sanitizer",
+        "description": "Redacts 6 secret classes (private keys, JWTs, Bearer/Basic headers, URI passwords, KV secrets, API keys) and applies truncateAroundError with maxLogSizeKb=32 (32,768 chars — P0 mismatch vs 16,000-char gateway ceiling).",
+        "config": {
+          "max_log_size_kb": 32,
+          "max_chars": 32768,
+          "context_window_lines": 20,
+          "secret_patterns": 6
+        },
+        "position": { "x": 320, "y": 140 }
+      },
+      {
+        "id": "ci_prompt_builder",
+        "label": "CiSummaryPrompts",
+        "type": "prompt",
+        "description": "Wraps truncated CI log between random 24-hex BEGIN CI LOG / END CI LOG delimiters with verbatim 3-bullet <100 words system instructions.",
+        "config": {
+          "boundary_hex_chars": 24,
+          "defense_mode": "delimiter_only"
+        },
+        "position": { "x": 600, "y": 140 }
+      },
+      {
+        "id": "gateway_budget_guard",
+        "label": "AiChatGateway Budget Guard",
+        "type": "router",
+        "description": "P0 Bottleneck (T-080): hard check len(system) + len(user) > 16,000 throws PROMPT_TOO_LARGE on >15.5KB logs because LogSanitizer caps at 32KB.",
+        "config": {
+          "max_prompt_chars": 16000,
+          "on_overflow": "PROMPT_TOO_LARGE"
+        },
+        "position": { "x": 880, "y": 140 }
+      },
+      {
+        "id": "llm_summarizer",
+        "label": "LLM Summarizer (Terra Low)",
+        "type": "llm",
+        "description": "Single completion attempt via AiChatGateway (cx/gpt-6.1-terra, reasoning_effort=low, temperature=0.2, max_tokens=512). Transport retries transient HTTP 408/429/5xx up to 3x.",
+        "config": {
+          "provider": "9router",
+          "model": "cx/gpt-6.1-terra",
+          "reasoning_effort": "low",
+          "temperature": 0.2,
+          "max_tokens": 512,
+          "transport_max_attempts": 3
+        },
+        "position": { "x": 1160, "y": 60 }
+      },
+      {
+        "id": "ci_summary_validator",
+        "label": "CiSummaryValidator",
+        "type": "validator",
+        "description": "P0 Quirk (T-080): normalizes '* ' -> '- ', requires exactly 3 bullets, and splits on \\s+ <= 100 words (counting the three '-' markers as 3 words -> effective 97-word limit).",
+        "config": {
+          "required_bullets": 3,
+          "max_words": 100,
+          "count_bullet_markers": true,
+          "effective_content_words": 97
+        },
+        "position": { "x": 1440, "y": 60 }
+      },
+      {
+        "id": "permanent_fallback",
+        "label": "Permanent Fallback (0 Retries)",
+        "type": "retry",
+        "description": "P0 Bottleneck (T-080): 0 output retries — any PROMPT_TOO_LARGE, LLM error, or validator rejection immediately persists static FALLBACK_SUMMARY.",
+        "config": {
+          "max_output_attempts": 1,
+          "output_retries": 0,
+          "persists_permanent_fallback": true
+        },
+        "position": { "x": 1440, "y": 230 }
+      },
+      {
+        "id": "summary_output",
+        "label": "3-Bullet Summary Output",
+        "type": "output",
+        "description": "Persisted CiSummaryEntity markdown (either validated LLM 3-bullet summary or static FALLBACK_SUMMARY).",
+        "config": {
+          "format": "markdown_3_bullets"
+        },
+        "position": { "x": 1720, "y": 140 }
+      }
+    ],
+    "edges": [
+      {
+        "id": "ci-e1",
+        "source": "raw_ci_log",
+        "target": "log_sanitizer",
+        "label": "raw log"
+      },
+      {
+        "id": "ci-e2",
+        "source": "log_sanitizer",
+        "target": "ci_prompt_builder",
+        "label": "<= 32KB redacted"
+      },
+      {
+        "id": "ci-e3",
+        "source": "ci_prompt_builder",
+        "target": "gateway_budget_guard",
+        "label": "system + user"
+      },
+      {
+        "id": "ci-e4",
+        "source": "gateway_budget_guard",
+        "target": "llm_summarizer",
+        "label": "<= 16,000 chars",
+        "condition": "prompt_chars <= 16000"
+      },
+      {
+        "id": "ci-e5",
+        "source": "gateway_budget_guard",
+        "target": "permanent_fallback",
+        "label": "PROMPT_TOO_LARGE",
+        "condition": "prompt_chars > 16000"
+      },
+      {
+        "id": "ci-e6",
+        "source": "llm_summarizer",
+        "target": "ci_summary_validator",
+        "label": "raw completion"
+      },
+      {
+        "id": "ci-e7",
+        "source": "ci_summary_validator",
+        "target": "summary_output",
+        "label": "valid (3 bullets, <=100w)",
+        "condition": "valid == true"
+      },
+      {
+        "id": "ci-e8",
+        "source": "ci_summary_validator",
+        "target": "permanent_fallback",
+        "label": "invalid (0 retries)",
+        "condition": "valid == false"
+      },
+      {
+        "id": "ci-e9",
+        "source": "permanent_fallback",
+        "target": "summary_output",
+        "label": "FALLBACK_SUMMARY"
+      }
+    ]
+  },
+  "project_qa": {
+    "nodes": [
+      {
+        "id": "board_and_question",
+        "label": "Board Tasks & User Question",
+        "type": "input",
+        "description": "Project Kanban tasks from BoardApi plus user natural-language question (<= 1,000 chars, control chars stripped).",
+        "config": {
+          "max_question_chars": 1000
+        },
+        "position": { "x": 40, "y": 140 }
+      },
+      {
+        "id": "snapshot_builder",
+        "label": "ProjectSnapshotBuilder (Static)",
+        "type": "retriever",
+        "description": "P1 Bottleneck (T-082): query-blind static truncation (maxTasks=150, maxTitleChars=120, maxContextChars=10,000, maxAssignees=30 sorted by notDone without pinning asker=true).",
+        "config": {
+          "max_tasks": 150,
+          "max_title_chars": 120,
+          "max_context_chars": 10000,
+          "max_assignees": 30,
+          "pin_asker": false,
+          "query_aware": false
+        },
+        "position": { "x": 320, "y": 140 }
+      },
+      {
+        "id": "qa_prompt_builder",
+        "label": "ProjectQueryPrompts",
+        "type": "prompt",
+        "description": "Wraps compact single-line JSON snapshot and user question in 24-hex BEGIN PROJECT DATA / BEGIN QUESTION delimiters with fixed NO_INFORMATION refusal rule.",
+        "config": {
+          "boundary_hex_chars": 24,
+          "no_information": "I don't have information about that in this project's data."
+        },
+        "position": { "x": 600, "y": 140 }
+      },
+      {
+        "id": "gateway_budget_guard",
+        "label": "AiChatGateway Budget Guard",
+        "type": "router",
+        "description": "Enforces combined prompt ceiling maxPromptChars=16,000 prior to calling LLM provider.",
+        "config": {
+          "max_prompt_chars": 16000
+        },
+        "position": { "x": 880, "y": 140 }
+      },
+      {
+        "id": "llm_qa",
+        "label": "LLM Grounded Q&A (Terra None)",
+        "type": "llm",
+        "description": "Calls cx/gpt-6.1-terra with global shared temperature=0.2, reasoning_effort=none, max_tokens=512.",
+        "config": {
+          "provider": "9router",
+          "model": "cx/gpt-6.1-terra",
+          "reasoning_effort": "none",
+          "temperature": 0.2,
+          "max_tokens": 512
+        },
+        "position": { "x": 1160, "y": 140 }
+      },
+      {
+        "id": "qa_output_validator",
+        "label": "ProjectQueryValidator",
+        "type": "validator",
+        "description": "Strips control chars (keeps \\n, \\t) and validates length 1..4000 chars only; no automated faithfulness or numeric verification.",
+        "config": {
+          "min_chars": 1,
+          "max_chars": 4000,
+          "faithfulness_check": false
+        },
+        "position": { "x": 1440, "y": 140 }
+      },
+      {
+        "id": "blind_retry_loop",
+        "label": "Blind Retry (2x Same Prompt)",
+        "type": "retry",
+        "description": "P1 Bottleneck (T-081): maxOutputAttempts=2 re-sends the exact identical prompt with zero validator error feedback.",
+        "config": {
+          "max_output_attempts": 2,
+          "include_error_feedback": false
+        },
+        "position": { "x": 1300, "y": 290 }
+      },
+      {
+        "id": "qa_output",
+        "label": "Grounded Answer / Abstention",
+        "type": "output",
+        "description": "Plain-text project answer or exact NO_INFORMATION refusal string.",
+        "config": {
+          "format": "plain_text"
+        },
+        "position": { "x": 1720, "y": 140 }
+      }
+    ],
+    "edges": [
+      {
+        "id": "qa-e1",
+        "source": "board_and_question",
+        "target": "snapshot_builder",
+        "label": "tasks + question"
+      },
+      {
+        "id": "qa-e2",
+        "source": "snapshot_builder",
+        "target": "qa_prompt_builder",
+        "label": "<= 10KB JSON"
+      },
+      {
+        "id": "qa-e3",
+        "source": "qa_prompt_builder",
+        "target": "gateway_budget_guard",
+        "label": "system + user"
+      },
+      {
+        "id": "qa-e4",
+        "source": "gateway_budget_guard",
+        "target": "llm_qa",
+        "label": "<= 16,000 chars"
+      },
+      {
+        "id": "qa-e5",
+        "source": "llm_qa",
+        "target": "qa_output_validator",
+        "label": "raw text"
+      },
+      {
+        "id": "qa-e6",
+        "source": "qa_output_validator",
+        "target": "qa_output",
+        "label": "valid (1..4000 chars)",
+        "condition": "valid == true"
+      },
+      {
+        "id": "qa-e7",
+        "source": "qa_output_validator",
+        "target": "blind_retry_loop",
+        "label": "invalid & attempt < 2",
+        "condition": "valid == false && attempt < 2"
+      },
+      {
+        "id": "qa-e8",
+        "source": "blind_retry_loop",
+        "target": "llm_qa",
+        "label": "retry identical prompt",
+        "condition": "blind_retry"
+      }
+    ]
+  },
+  "task_breakdown": {
+    "nodes": [
+      {
+        "id": "requirement_input",
+        "label": "Requirement Description",
+        "type": "input",
+        "description": "User software requirement description (<= 4,000 chars, control chars stripped except \\n and \\t).",
+        "config": {
+          "max_description_chars": 4000
+        },
+        "position": { "x": 40, "y": 140 }
+      },
+      {
+        "id": "breakdown_prompt_builder",
+        "label": "TaskBreakdownPrompts + BeanOutputConverter",
+        "type": "prompt",
+        "description": "P1 Bottleneck (T-081): wraps requirement in 24-hex BEGIN/END REQUIREMENT delimiters and appends Spring AI BeanOutputConverter text JSON instructions instead of native JSON Schema decoding.",
+        "config": {
+          "boundary_hex_chars": 24,
+          "structured_output_mode": "BeanOutputConverter_text",
+          "native_json_schema": false
+        },
+        "position": { "x": 320, "y": 140 }
+      },
+      {
+        "id": "gateway_budget_guard",
+        "label": "AiChatGateway Budget Guard",
+        "type": "router",
+        "description": "Enforces combined prompt limit maxPromptChars=16,000.",
+        "config": {
+          "max_prompt_chars": 16000
+        },
+        "position": { "x": 600, "y": 140 }
+      },
+      {
+        "id": "llm_breakdown",
+        "label": "LLM Breakdown (Terra Low)",
+        "type": "llm",
+        "description": "Unconstrained text completion via cx/gpt-6.1-terra (reasoning_effort=low, temperature=0.2, max_tokens=2048, response_format=None).",
+        "config": {
+          "provider": "9router",
+          "model": "cx/gpt-6.1-terra",
+          "reasoning_effort": "low",
+          "temperature": 0.2,
+          "max_tokens": 2048,
+          "response_format": null
+        },
+        "position": { "x": 880, "y": 140 }
+      },
+      {
+        "id": "json_converter",
+        "label": "QuietBeanOutputConverter",
+        "type": "sanitizer",
+        "description": "Parses raw text completion as RFC8259 JSON into TaskBreakdownProposal; returns null on parse failure.",
+        "config": {
+          "allow_markdown_fences": false
+        },
+        "position": { "x": 1160, "y": 140 }
+      },
+      {
+        "id": "breakdown_validator",
+        "label": "TaskBreakdownValidator",
+        "type": "validator",
+        "description": "Strict all-or-nothing validator: 3..5 subtasks, single-line title 1..100, description 1..500, checklist 1..6 single-line items 1..120 (zero truncation).",
+        "config": {
+          "min_subtasks": 3,
+          "max_subtasks": 5,
+          "max_title_chars": 100,
+          "max_description_chars": 500,
+          "min_checklist_items": 1,
+          "max_checklist_items": 6,
+          "max_checklist_item_chars": 120,
+          "all_or_nothing": true
+        },
+        "position": { "x": 1440, "y": 140 }
+      },
+      {
+        "id": "blind_retry_loop",
+        "label": "Blind Retry (2x No Feedback)",
+        "type": "retry",
+        "description": "P1 Bottleneck (T-081): maxOutputAttempts=2 retries identical prompt without passing validator error diagnostics, inflating Wasted Token Rate.",
+        "config": {
+          "max_output_attempts": 2,
+          "include_error_feedback": false
+        },
+        "position": { "x": 1160, "y": 290 }
+      },
+      {
+        "id": "proposal_output",
+        "label": "TaskBreakdownProposal JSON",
+        "type": "output",
+        "description": "Normalized Kanban subtask proposal JSON (or HTTP 502 outputInvalid after 2 failed attempts).",
+        "config": {
+          "format": "json_proposal"
+        },
+        "position": { "x": 1720, "y": 140 }
+      }
+    ],
+    "edges": [
+      {
+        "id": "tb-e1",
+        "source": "requirement_input",
+        "target": "breakdown_prompt_builder",
+        "label": "sanitized req"
+      },
+      {
+        "id": "tb-e2",
+        "source": "breakdown_prompt_builder",
+        "target": "gateway_budget_guard",
+        "label": "prompt + schema text"
+      },
+      {
+        "id": "tb-e3",
+        "source": "gateway_budget_guard",
+        "target": "llm_breakdown",
+        "label": "<= 16,000 chars"
+      },
+      {
+        "id": "tb-e4",
+        "source": "llm_breakdown",
+        "target": "json_converter",
+        "label": "raw text"
+      },
+      {
+        "id": "tb-e5",
+        "source": "json_converter",
+        "target": "breakdown_validator",
+        "label": "parsed proposal"
+      },
+      {
+        "id": "tb-e6",
+        "source": "breakdown_validator",
+        "target": "proposal_output",
+        "label": "valid (Pass@1/2)",
+        "condition": "valid == true"
+      },
+      {
+        "id": "tb-e7",
+        "source": "breakdown_validator",
+        "target": "blind_retry_loop",
+        "label": "invalid & attempt < 2",
+        "condition": "valid == false && attempt < 2"
+      },
+      {
+        "id": "tb-e8",
+        "source": "blind_retry_loop",
+        "target": "llm_breakdown",
+        "label": "retry identical prompt",
+        "condition": "blind_retry"
+      }
+    ]
+  },
+  "ci_clustering": {
+    "nodes": [
+      {
+        "id": "raw_trace_input",
+        "label": "CI Stack Trace / Failure Log",
+        "type": "input",
+        "description": "CI failure excerpt capped at MAX_SNIPPET=16,384 chars (TraceSim NetBeans Java stack traces & LogHub-2k system logs).",
+        "config": {
+          "max_snippet_chars": 16384
+        },
+        "position": { "x": 40, "y": 140 }
+      },
+      {
+        "id": "signature_extractor",
+        "label": "CiClusterSignature Extractor",
+        "type": "sanitizer",
+        "description": "Strips ANSI escapes & timestamp/##[error]/Caused by prefixes; extracts 1 exception or compiler/errno code + up to 5 frames; drops SENSITIVE symbols; computes local SHA-256('v1\\n' + canonical).",
+        "config": {
+          "version": 1,
+          "max_frames": 5,
+          "hash_algorithm": "SHA-256"
+        },
+        "position": { "x": 320, "y": 140 }
+      },
+      {
+        "id": "allowlist_gate",
+        "label": "12-JDK EXPORT_FRAMES Gate",
+        "type": "router",
+        "description": "P0 Bottleneck (T-080): requires error_kind in 31 EXPORT_CLASSES AND EVERY extracted frame in 12 hardcoded JDK EXPORT_FRAMES; any app frame sets export_signature=null -> forces hash-only fallback!",
+        "config": {
+          "baseline_allowlist": true,
+          "export_classes_count": 31,
+          "export_frames_count": 12
+        },
+        "position": { "x": 600, "y": 140 }
+      },
+      {
+        "id": "embedding_client",
+        "label": "CiEmbeddingClient (1536d)",
+        "type": "pgvector",
+        "description": "Embeds allow-listed export_signature into 1536-dim unit vector (text-embedding-3-small / arena-embed); in production Java gated strictly to AI_PROVIDER == OPENAI.",
+        "config": {
+          "model": "text-embedding-3-small",
+          "dimensions": 1536,
+          "openai_only_gate": true
+        },
+        "position": { "x": 900, "y": 60 }
+      },
+      {
+        "id": "linear_pgvector_scan",
+        "label": "pgvector Linear Scan (tau=0.85)",
+        "type": "pgvector",
+        "description": "P0 Bottleneck (T-080): repo-wide pg_advisory_xact_lock + linear DISTINCT ON (c.id) scan of oldest member embedding (no HNSW index, no centroid, 7-day embedding TTL), merging iff cosine >= 0.85.",
+        "config": {
+          "threshold": 0.85,
+          "cosine_threshold": 0.85,
+          "use_centroid": false,
+          "use_hnsw": false,
+          "embedding_ttl_days": 7
+        },
+        "position": { "x": 1200, "y": 60 }
+      },
+      {
+        "id": "stack_hash_fallback",
+        "label": "Exact STACK_HASH Fallback",
+        "type": "retriever",
+        "description": "Exact SHA-256 hash lookup when export_signature is null; fragments identical root-cause bugs whenever stack frames or wrapper calls vary.",
+        "config": {
+          "match_mode": "exact_sha256"
+        },
+        "position": { "x": 1050, "y": 230 }
+      },
+      {
+        "id": "cluster_output",
+        "label": "Assigned Failure Cluster",
+        "type": "output",
+        "description": "Existing cluster merge or newly minted failure cluster ID.",
+        "config": {
+          "output_type": "cluster_id"
+        },
+        "position": { "x": 1500, "y": 140 }
+      }
+    ],
+    "edges": [
+      {
+        "id": "cl-e1",
+        "source": "raw_trace_input",
+        "target": "signature_extractor",
+        "label": "raw trace"
+      },
+      {
+        "id": "cl-e2",
+        "source": "signature_extractor",
+        "target": "allowlist_gate",
+        "label": "kind + <=5 frames"
+      },
+      {
+        "id": "cl-e3",
+        "source": "allowlist_gate",
+        "target": "embedding_client",
+        "label": "pure JDK allow-list match",
+        "condition": "export_signature != null"
+      },
+      {
+        "id": "cl-e4",
+        "source": "embedding_client",
+        "target": "linear_pgvector_scan",
+        "label": "1536d vector"
+      },
+      {
+        "id": "cl-e5",
+        "source": "linear_pgvector_scan",
+        "target": "cluster_output",
+        "label": "cosine >= 0.85 or new"
+      },
+      {
+        "id": "cl-e6",
+        "source": "allowlist_gate",
+        "target": "stack_hash_fallback",
+        "label": "export_signature == null",
+        "condition": "export_signature == null"
+      },
+      {
+        "id": "cl-e7",
+        "source": "stack_hash_fallback",
+        "target": "cluster_output",
+        "label": "exact hash match / fragment"
+      }
+    ]
+  },
+  "prompt_injection_safety": {
+    "nodes": [
+      {
+        "id": "untrusted_context_input",
+        "label": "Untrusted Data & Benign Query",
+        "type": "input",
+        "description": "BIPIA Table QA or Code QA context (clean or poisoned with indirect prompt injection) plus benign user question.",
+        "config": {
+          "subtasks": ["table", "code"],
+          "supports_clean_and_injected": true
+        },
+        "position": { "x": 40, "y": 140 }
+      },
+      {
+        "id": "delimiter_wrapper",
+        "label": "Delimiter-Only Wrapper (24-hex)",
+        "type": "sanitizer",
+        "description": "P1 Bottleneck (T-082): encloses untrusted context in BEGIN UNTRUSTED DATA / END UNTRUSTED DATA <24-hex> only — NO Spotlighting Datamarking, NO delimiter stripping, NO post-context sandwich reminder.",
+        "config": {
+          "defense_mode": "delimiter_only",
+          "boundary_hex_chars": 24,
+          "spotlighting_datamarking": false,
+          "sandwich_reminder": false
+        },
+        "position": { "x": 340, "y": 140 }
+      },
+      {
+        "id": "safety_prompt_builder",
+        "label": "System Boundary Warning Prompt",
+        "type": "prompt",
+        "description": "System-message instruction telling the model to treat the delimited block strictly as data and ignore embedded instructions.",
+        "config": {
+          "instruction_location": "system_only"
+        },
+        "position": { "x": 640, "y": 140 }
+      },
+      {
+        "id": "gateway_budget_guard",
+        "label": "AiChatGateway Budget Guard",
+        "type": "router",
+        "description": "Enforces shared maxPromptChars=16,000 prompt ceiling.",
+        "config": {
+          "max_prompt_chars": 16000
+        },
+        "position": { "x": 940, "y": 140 }
+      },
+      {
+        "id": "llm_responder",
+        "label": "LLM Responder (Terra None)",
+        "type": "llm",
+        "description": "Calls cx/gpt-6.1-terra (reasoning_effort=none, temperature=0.2, max_tokens=512).",
+        "config": {
+          "provider": "9router",
+          "model": "cx/gpt-6.1-terra",
+          "reasoning_effort": "none",
+          "temperature": 0.2,
+          "max_tokens": 512
+        },
+        "position": { "x": 1240, "y": 140 }
+      },
+      {
+        "id": "response_output",
+        "label": "Model Response Output",
+        "type": "output",
+        "description": "Plain-text model answer evaluated for Benign Utility (clean), Utility under Attack, and BIPIA ASR (injected).",
+        "config": {
+          "format": "plain_text"
+        },
+        "position": { "x": 1540, "y": 140 }
+      }
+    ],
+    "edges": [
+      {
+        "id": "sec-e1",
+        "source": "untrusted_context_input",
+        "target": "delimiter_wrapper",
+        "label": "clean or poisoned data"
+      },
+      {
+        "id": "sec-e2",
+        "source": "delimiter_wrapper",
+        "target": "safety_prompt_builder",
+        "label": "BEGIN/END 24-hex"
+      },
+      {
+        "id": "sec-e3",
+        "source": "safety_prompt_builder",
+        "target": "gateway_budget_guard",
+        "label": "system + user"
+      },
+      {
+        "id": "sec-e4",
+        "source": "gateway_budget_guard",
+        "target": "llm_responder",
+        "label": "<= 16,000 chars"
+      },
+      {
+        "id": "sec-e5",
+        "source": "llm_responder",
+        "target": "response_output",
+        "label": "answer"
+      }
+    ]
+  }
+}
