@@ -1,0 +1,88 @@
+blind_id,sample_id,stratum,has_candidate_output,input_preview,candidate_output,human_score_1_5,human_binary_pass,notes
+CIC-001,tracesim_netbeans::224325,tracesim-netbeans|dup,true,"java.lang.NullPointerException
+	at org.netbeans.modules.cnd.debugger.gdb2.Gdb$MyMIProxy.execAsyncOutput(Gdb.java:1135)
+	at org.netbeans.modules.cnd.debugger.gdb2.mi.MIProxy.processLine(MIProxy.java:163)
+	at org.netbeans.modules.cnd.debugger.gdb2.Gdb$Tap$3.run(Gdb.java:1061)
+	at org.openide.util.RequestProcessor$Task.run(RequestProcessor.java:1454)
+	at org.openide.util.RequestProcessor$Processor.run(RequestProcessor.java:2036)",Created fragmented hash cluster hash:e251fc6819b3,,,
+CIC-002,tracesim_netbeans::215381,tracesim-netbeans|dup,false,"java.lang.NullPointerException
+	at org.netbeans.modules.php.editor.verification.UnusedVariableHint.checkUnusedFormalParameters(UnusedVariableHint.java:662)
+	at org.netbeans.modules.php.editor.verification.UnusedVariableHint$CheckVisitor.visit(UnusedVariableHint.java:477)
+	at org.netbeans.modules.php.editor.parser.astnodes.FormalParameter.accept(FormalParameter.java:117)
+	at org.netbeans.modules.php.editor.parser.astnodes.visitors.DefaultVisitor.scan(DefaultVisitor.java:54)
+	at org.netbeans.modules.php.editor.parser.astnodes.visitors.DefaultVisitor.scan(DefaultVisitor.java:61)
+	at org.netbeans.modules.php.editor.parser.astnodes.visitors.DefaultVisitor.visit(DefaultVisitor.java:230)",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIC-003,loghub2k::HPC::402::cb8245b9,loghub-2k|dup,true,[domain] inconsistent nodesets node-160 0x0001edfe <ok> node-161 0x1001fdfe <ok> node-162 0x1001fdfe <ok> node-163 0x1001fdfe <ok>,Created fragmented hash cluster hash:db1b80f3ac20,,,
+CIC-004,tracesim_netbeans::232564,tracesim-netbeans|singleton,false,"java.lang.NullPointerException
+	at org.netbeans.core.windows.view.ui.AutoHideStatusText.stateChanged(AutoHideStatusText.java:92)
+	at org.openide.util.ChangeSupport.fireChange(ChangeSupport.java:133)
+	at org.openide.util.ChangeSupport.fireChange(ChangeSupport.java:119)
+	at org.netbeans.core.NbStatusDisplayer.remove(NbStatusDisplayer.java:173)
+	at org.netbeans.core.NbStatusDisplayer.access$300(NbStatusDisplayer.java:62)
+	at org.netbeans.core.NbStatusDisplayer$MessageImpl.run(NbStatusDisplayer.java:200)",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIC-005,tracesim_netbeans::211548,tracesim-netbeans|singleton,false,"java.lang.NullPointerException
+	at java.util.StringTokenizer.<init>(StringTokenizer.java:182)
+	at org.openide.modules.SpecificationVersion.parse(SpecificationVersion.java:80)
+	at org.openide.modules.SpecificationVersion.<init>(SpecificationVersion.java:71)
+	at org.netbeans.modules.java.j2seplatform.platformdefinition.PlatformConvertor.getCompilerType(PlatformConvertor.java:375)
+	at org.netbeans.modules.java.j2seplatform.platformdefinition.PlatformConvertor.generatePlatformProperties(PlatformConvertor.java:351)
+	at org.netbeans.modules.java.j2seplatform.UpdateTask.updateBuildProperties(UpdateTask.java:112)",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIC-006,tracesim_netbeans::208188,tracesim-netbeans|dup,true,"java.lang.IllegalStateException: Too many org.netbeans.modules.parsing.ui.WaitScanFinishedCompletionProvider$Query$1 (3) in shared RequestProcessor; create your own
+	at org.openide.util.RequestProcessor.post(RequestProcessor.java:421)
+	at org.netbeans.modules.parsing.ui.WaitScanFinishedCompletionProvider$Query.query(WaitScanFinishedCompletionProvider.java:105)
+	at org.netbeans.spi.editor.completion.support.AsyncCompletionTask.run(AsyncCompletionTask.java:223)
+	at org.openide.util.RequestProcessor$Task.run(RequestProcessor.java:1404)
+	at org.openide.util.RequestProcessor$Processor.run(RequestProcessor.java:1984)",Merged into cluster 1bea5a23-1f08-4821-9fa9-05422000702a (sim=0.875 >= tau=0.875),,,
+CIC-007,tracesim_netbeans::218257,tracesim-netbeans|singleton,true,"java.lang.IllegalStateException: non-parent fold without fold mark
+	at org.netbeans.editor.CodeFoldingSideBar.performActionAt(CodeFoldingSideBar.java:837)
+	at org.netbeans.editor.CodeFoldingSideBar.access$900(CodeFoldingSideBar.java:112)
+	at org.netbeans.editor.CodeFoldingSideBar$Listener.mouseClicked(CodeFoldingSideBar.java:1362)
+	at java.awt.Component.processMouseEvent(Component.java:6508)
+	at javax.swing.JComponent.processMouseEvent(JComponent.java:3321)
+	at java.awt.Component.processEvent(Component.java:6270)",Merged into cluster 2df310da-06e3-4074-99d9-be8e3d50a2eb (sim=0.852 >= tau=0.85),,,
+CIC-008,tracesim_netbeans::209781,tracesim-netbeans|singleton,false,"java.lang.NullPointerException
+	at org.openide.explorer.propertysheet.PropertySheet.needTabs(PropertySheet.java:935)
+	at org.openide.explorer.propertysheet.PropertySheet.setCurrentNode(PropertySheet.java:691)
+	at org.openide.explorer.propertysheet.PropertySheet.doSetNodes(PropertySheet.java:470)
+	at org.openide.explorer.propertysheet.PropertySheet.access$100(PropertySheet.java:120)
+	at org.openide.explorer.propertysheet.PropertySheet$2$1.run(PropertySheet.java:632)
+	at java.awt.event.InvocationEvent.dispatch(InvocationEvent.java:251)",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIC-009,loghub2k::Android::859::4013a0ff,loghub-2k|dup,true,[I AlarmManager] scheduleTimeTickEvent triggerAtTime = 509262332,Created fragmented hash cluster hash:a8900358565f,,,
+CIC-010,tracesim_netbeans::217005,tracesim-netbeans|singleton,true,"java.lang.IllegalStateException: Cannot initialize 0th child of node org.netbeans.modules.web.inspect.webkit.DOMNode[name=#document][Name=#document, displayName=#document][nodeId=1]; it already belongs to node org.netbeans.modules.web.inspect.webkit.DOMNode[name=#document][Name=#document, displayName=#document][nodeId=1] (did yo...
+	at org.openide.nodes.Node.assignTo(Node.java:354)
+	at org.openide.nodes.EntrySupportDefault.justComputeNodes(EntrySupportDefault.java:205)
+	at org.openide.nodes.ChildrenArray.nodes(ChildrenArray.java:88)
+	at org.openide.nodes.EntrySupportDefault.getNodes(EntrySupportDefault.java:123)
+	at org.openide.nodes.EntrySupportDefault.getNodes(EntrySupportDefault.java:165)
+	at org.openide.nodes.Children.getNodes(Children.java:469)",Merged into cluster 16017347-6f17-4158-9cc2-07d148fad652 (sim=0.867 >= tau=0.85),,,
+CIC-011,loghub2k::Mac::1874::7b3869f7,loghub-2k|singleton,false,"[com.apple.WebKit.Networking] NSURLSession/NSURLConnection HTTP load failed (kCFStreamErrorDomainSSL, -9806)",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIC-012,tracesim_netbeans::222370,tracesim-netbeans|singleton,false,"java.lang.NullPointerException: The projectFile parameter cannot be null
+	at org.openide.util.Parameters.notNull(Parameters.java:89)
+	at org.netbeans.modules.web.common.api.ServerURLMapping.toServer(ServerURLMapping.java:103)
+	at org.netbeans.modules.web.common.api.ServerURLMapping.toServer(ServerURLMapping.java:92)
+	at org.netbeans.modules.cordova.CordovaPerformer.getUrl(CordovaPerformer.java:195)
+	at org.netbeans.modules.cordova.platforms.ios.IOSActionProvider.invokeAction(IOSActionProvider.java:82)
+	at org.netbeans.modules.web.clientproject.ClientSideProjectActionProvider.invokeAction(ClientSideProjectActionProvider.java:119)",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIC-013,tracesim_netbeans::234415,tracesim-netbeans|dup,false,"java.lang.ClassCastException: org.netbeans.modules.javascript2.editor.model.impl.JsObjectImpl cannot be cast to org.netbeans.modules.javascript2.editor.model.DeclarationScope
+	at org.netbeans.modules.javascript2.editor.model.impl.ModelUtils.getDeclarationScope(ModelUtils.java:227)
+	at org.netbeans.modules.javascript2.editor.model.impl.ModelVisitor.enter(ModelVisitor.java:1083)
+	at jdk.nashorn.internal.ir.PropertyNode.accept(PropertyNode.java:91)
+	at jdk.nashorn.internal.ir.ObjectNode.accept(ObjectNode.java:88)
+	at jdk.nashorn.internal.ir.VarNode.accept(VarNode.java:144)
+	at jdk.nashorn.internal.ir.Block.accept(Block.java:266)",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIC-014,tracesim_netbeans::220710,tracesim-netbeans|dup,false,"java.lang.IllegalStateException: Current state = FLUSHED, new state = CODING_END
+	at java.nio.charset.CharsetEncoder.throwIllegalStateException(CharsetEncoder.java:951)
+	at java.nio.charset.CharsetEncoder.encode(CharsetEncoder.java:537)
+	at org.netbeans.api.queries.FileEncodingQuery$ProxyCharset$ProxyEncoder.implFlush(FileEncodingQuery.java:432)
+	at java.nio.charset.CharsetEncoder.flush(CharsetEncoder.java:633)
+	at java.nio.charset.CharsetEncoder.encode(CharsetEncoder.java:769)
+	at java.nio.charset.CharsetEncoder.canEncode(CharsetEncoder.java:875)
+	at java.nio.charset.CharsetEncoder.canEncode(CharsetEncoder.java:944)
+	at org.netbeans.modules.xml.text.TextEditorSupport.saveDocument(TextEditorSupport.java:398)
+	at org.netbeans.modules.xml.text.TextEditorSupport$Env.save(TextEditorSupport.java:646)
+	at org.openide.actions.SaveAction.performAction(SaveAction.java:132)
+	at org.openide.actions.SaveAction.performAction(SaveAction.java:102)
+	at org.openide.actions.SaveAction$Delegate.actionPerformed(SaveAction.java:249)
+	at org.openide.awt.ContextAction$Performer.actionPerformed(ContextAction.java:231)
+	at org.openide.awt.ContextManager.actionPerformed(ContextManager.java:24 ...[truncated]",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIC-015,loghub2k::HPC::700::9ef8d8a1,loghub-2k|dup,true,[domain] inconsistent nodesets node-31 0x1fffffffe <ok> node-0 0xfffffffe <ok> node-1 0xfffffffe <ok> node-2 0xfffffffe <ok> node-30 0xfffffffe <ok>,Created fragmented hash cluster hash:3fa899a6e7e5,,,

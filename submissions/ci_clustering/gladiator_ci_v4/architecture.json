@@ -1,0 +1,165 @@
+{
+  "agent_id": "gladiator_ci",
+  "agent_name": "Gladiator CI",
+  "version_tag": "v4",
+  "category": "ci_clustering",
+  "parent_id": "gladiator_ci-ci-clustering-v1",
+  "description": "Gladiator CI v4 (CamelCase Lexicalized Signature + Critical-Exception Messages + Extended Boilerplate Stripping + Native 384d HNSW): Branches from #1 generalizing parent v1 to widen positive-vs-hardest-negative cosine separation by +44% (p25-n95 gap +0.080 -> +0.115 across 16 disjoint modern folds) via (1) native full 384d BGE-small-en-v1.5 embeddings (avoiding v2/v3's non-MRL truncation noise) with pgvector HNSW index, (2) English-encoder-friendly camelCase/dot lexicalization removing repetitive 'at ' glue, (3) normalized error messages for message-critical & JDK-only exceptions, (4) extended AWT/Swing/RequestProcessor/javac-bridge boilerplate stripping capped at top 6 domain frames, (5) repaired Drain log normalizer (host/IP unification, Windows paths, decimal-vs-hex fix, repeated cycle collapse), and (6) calibrated tau=0.860 centered in the widened margin.",
+  "changelog_summary": "Switches from non-MRL truncation back to native 384d HNSW (use_hnsw=true), lexicalizes camelCase stack frames for English BGE-small-en-v1.5, adds normalized error messages for message-critical & JDK-only exceptions, extends boilerplate/bridge stripping (top 6 frames), fixes Drain regex/cycle bugs, and calibrates tau=0.860.",
+  "model_config": {
+    "provider": "arena-embed",
+    "model": "cx/gpt-6.1-terra",
+    "base_url": "http://9router:20128/v1",
+    "reasoning_effort": "none",
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "params": {
+      "embedding_provider": "local",
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "embedding_dim": 384,
+      "tau": 0.86,
+      "use_centroid": false,
+      "use_hnsw": true,
+      "max_snippet_chars": 16384,
+      "max_frames": 6,
+      "pkg_depth": 3,
+      "drop_boilerplate": true,
+      "strip_access_bridge": true,
+      "collapse_recursion": true,
+      "include_msg_mode": "critical",
+      "msg_max_len": 100,
+      "lexicalize_camel": true,
+      "clean_log_norm": true,
+      "use_root_cause_chain": true,
+      "max_export_chars": 1024
+    }
+  },
+  "prompts": {
+    "system": "Deterministic secret-redacted multi-language CI failure signature extractor with camelCase lexicalization for English sentence encoders, critical-exception normalized messages, extended boilerplate/bridge stripping, repaired Drain log templates, native 384d embeddings, and pgvector HNSW cosine search (tau=0.86).",
+    "user_template": "{raw_trace}",
+    "few_shot": []
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "error_kind": { "type": "string" },
+      "frames": { "type": "array", "items": { "type": "string" } },
+      "canonical": { "type": "string" },
+      "signature_hash": { "type": "string" },
+      "export_signature": { "type": "string" }
+    },
+    "required": ["error_kind", "frames", "canonical", "signature_hash", "export_signature"]
+  },
+  "nodes": [
+    {
+      "id": "raw_trace_input",
+      "label": "CI Stack Trace / System Log",
+      "type": "input",
+      "description": "Raw CI failure excerpt capped at 16,384 chars (TraceSim NetBeans Java traces, multi-language stacks, and LogHub-2k non-stack system logs).",
+      "config": {
+        "max_snippet_chars": 16384
+      },
+      "position": { "x": 40, "y": 140 }
+    },
+    {
+      "id": "secret_ansi_sanitizer",
+      "label": "LogSanitizer & ANSI Stripper",
+      "type": "sanitizer",
+      "description": "Applies 6-class secret redaction (LogSanitizer.redact) and strips ESC/caret ANSI escape sequences prior to signature parsing.",
+      "config": {
+        "secret_patterns": 6,
+        "strip_ansi": true
+      },
+      "position": { "x": 270, "y": 140 }
+    },
+    {
+      "id": "lexical_sig_extractor",
+      "label": "Lexicalized Stack & Drain Template Extractor",
+      "type": "sanitizer",
+      "description": "Parses Java/Python/JS/Go/Rust stacks & Caused-by chains; strips extended framework/AWT/Swing/RequestProcessor boilerplate and javac access$N bridges; collapses recursion; caps at top 6 domain frames; includes normalized messages for message-critical & JDK-only exceptions; lexicalizes camelCase symbols for English BGE tokenization; repairs Drain regexes & collapses repeated log token cycles.",
+      "config": {
+        "max_frames": 6,
+        "pkg_depth": 3,
+        "drop_boilerplate": true,
+        "strip_access_bridge": true,
+        "collapse_recursion": true,
+        "include_msg_mode": "critical",
+        "lexicalize_camel": true,
+        "clean_log_norm": true
+      },
+      "position": { "x": 540, "y": 140 }
+    },
+    {
+      "id": "native_384_encoder",
+      "label": "Native 384d BGE Encoder",
+      "type": "pgvector",
+      "description": "Preserves all 384 native dimensions of BAAI/bge-small-en-v1.5 (zero non-MRL truncation loss; zero-padded cleanly to pgvector vector(1536) with exact cosine preservation).",
+      "config": {
+        "embedding_model": "BAAI/bge-small-en-v1.5",
+        "embedding_dim": 384,
+        "vector_coverage_target": "100%"
+      },
+      "position": { "x": 850, "y": 140 }
+    },
+    {
+      "id": "pgvector_hnsw_search",
+      "label": "pgvector HNSW Cosine Search (tau=0.86)",
+      "type": "pgvector",
+      "description": "Queries idx_ci_clusters_centroid_hnsw via pgvector HNSW cosine index with calibrated threshold tau=0.86 centered in the +0.115 separation band (n95=0.833, p25=0.948).",
+      "config": {
+        "tau": 0.86,
+        "use_centroid": false,
+        "use_hnsw": true,
+        "index_name": "idx_ci_clusters_centroid_hnsw"
+      },
+      "position": { "x": 1140, "y": 140 }
+    },
+    {
+      "id": "cluster_output",
+      "label": "Assigned Failure Cluster",
+      "type": "output",
+      "description": "Matched recurring bug cluster (cosine >= 0.86) or newly created cluster ID.",
+      "config": {
+        "output_type": "cluster_id"
+      },
+      "position": { "x": 1430, "y": 140 }
+    }
+  ],
+  "edges": [
+    {
+      "id": "cl4-e1",
+      "source": "raw_trace_input",
+      "target": "secret_ansi_sanitizer",
+      "label": "raw trace/log",
+      "condition": null
+    },
+    {
+      "id": "cl4-e2",
+      "source": "secret_ansi_sanitizer",
+      "target": "lexical_sig_extractor",
+      "label": "redacted text",
+      "condition": null
+    },
+    {
+      "id": "cl4-e3",
+      "source": "lexical_sig_extractor",
+      "target": "native_384_encoder",
+      "label": "100% lexicalized signature",
+      "condition": "export_signature != null"
+    },
+    {
+      "id": "cl4-e4",
+      "source": "native_384_encoder",
+      "target": "pgvector_hnsw_search",
+      "label": "unit L2 vector (native 384d)",
+      "condition": null
+    },
+    {
+      "id": "cl4-e5",
+      "source": "pgvector_hnsw_search",
+      "target": "cluster_output",
+      "label": "cosine >= 0.86 or new",
+      "condition": null
+    }
+  ]
+}

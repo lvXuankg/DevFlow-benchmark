@@ -1,0 +1,401 @@
+blind_id,sample_id,stratum,has_candidate_output,input_preview,candidate_output,human_score_1_5,human_binary_pass,notes
+CIS-001,ci_summary::logdx-ci::argocd-race-conditions-batch5-v2-001,logdx-ci|>=16KB,true,"﻿2026-05-08T03:19:10.3833683Z Current runner version: '2.334.0'
+2026-05-08T03:19:10.3859409Z ##[group]Runner Image Provisioner
+2026-05-08T03:19:10.3860247Z Hosted Compute Agent
+2026-05-08T03:19:10.3860872Z Version: 20260213.493
+2026-05-08T03:19:10.3861419Z Commit: 5c115507f6dd24b8de37d8bbe0bb4509d0cc0fa3
+2026-05-08T03:19:10.3862097Z Build Date: 2026-02-13T00:28:41Z
+2026-05-08T03:19:10.3862780Z Worker ID: {8505db50-4221-434d-b6fd-a5bafe5b666c}
+2026-05-08T03:19:10.3863503Z Azure Region: westus
+2026-05-08T03:19:10.3863996Z ##[endgroup]
+2026-05-08T03:19:10.3865454Z ##[group]Operati
+...[middle omitted]...
+05/08 03:19:17 INFO Armour engaged module=armour
+2026-05-08T03:31:36.9074411Z May 08 03:19:17 runnervmeorf1 agentservice[2309]: 2026/05/08 03:19:17 INFO RingBuffer created module=armour size=16384
+2026-05-08T03:31:36.9075104Z May 08 03:19:17 runnervmeorf1 agentservice[2309]: 2026/05/08 03:19:17 INFO Listening for events module=armour
+2026-05-08T03:31:36.9076152Z May 08 03:19:17 runnervmeorf1 agentservice[2309]: 2026/05/08 03:19:17 INFO [LOCKDOWN] Runner.Worker PID set module=armour pid=2185
+2026-05-08T03:31:36.9076610Z 
+2026-05-08T03:31:36.9123503Z Cleaning up orphan processes
+","- **Root cause:** The Integration tests workflow’s Go race detector reported “WARNING: DATA RACE”; the run ended with 3 failures and `test-race-local` error 1.
+- **Failing target:** Job `Run unit tests with -race for Go packages`, step `make test-race-local`; race traces include `TestOIDCRefresh` and `TestClusterRaceConditionClusterSecrets`.
+- **Fix:** Register the Redis hook in `util/cache/redis.go` before concurrent client use, and synchronize",,,
+CIS-002,ci_summary::lca-ci-builds-repair::195::55f8e668,lca-ci-builds-repair|>=16KB,true,"##[group]Run tox
+[36;1mtox[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.10.13/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.10.13/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.13/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.13/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.10.13/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.10.13/x64/lib
+##[endgroup]
+lint: install_deps> python -I -m pip install -r /home/runner/work/cowrie/cowrie/requirements.txt -r /home/runner/work/cowrie/cowrie/r
+...[middle omitted]...
+.. ok
+test_durationHuman (cowrie.test.test_utils.UtilsTestCase) ... ok
+test_get_endpoints_from_section (cowrie.test.test_utils.UtilsTestCase) ... ok
+
+----------------------------------------------------------------------
+Ran 117 tests in 3.825s
+
+OK
+##[endgroup]
+  lint: FAIL code 1 (36.55=setup[36.46]+cmd[0.10] seconds)
+  docs: OK (40.98=setup[36.63]+cmd[4.35] seconds)
+  typing: OK (105.11=setup[37.40]+cmd[15.97,27.33,0.92,1.53,21.96] seconds)
+  py310: OK (16.46=setup[10.64]+cmd[5.82] seconds)
+  evaluation failed :( (199.49 seconds)
+##[error]Process completed with exit code 255.","- CI pipeline failed. Automated summary unavailable.
+- Please review the raw log for details.
+- Contact the DevOps team if the issue persists.",,,
+CIS-003,ci_summary::icpc25-gha::exp-04::8619844726,icpc25-gha|<16KB,false,"##[group]Run bundle exec htmlproofer ./_site/index.html --disable_external --ignore_empty_alt --allow_hash_href --allow_missing_href
+bundle exec htmlproofer ./_site/index.html --disable_external --ignore_empty_alt --allow_hash_href --allow_missing_href
+shell: /usr/bin/bash -e {0}
+##[endgroup]
+Running 3 checks (Images, Scripts, Links) in ./_site/index.html on *.html files...
+Ran on 1 file!
+For the Links check, the following failures were found:
+* At ./_site/index.html:0:
+  http://www.ebay.com is not an HTTPS link
+* At ./_site/index.html:0:
+  http://www.ebay.com is not an HTTPS link
+* At ./_site/index.html:0:
+  http://www.ebay.com is not an HTTPS link
+HTML-Proofer found 3 failures!
+##[error]Process completed with exit code 1.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIS-004,ci_summary::lca-ci-builds-repair::69::3137ef65,lca-ci-builds-repair|<16KB,true,"##[group]Run isort . --check --diff
+[36;1misort . --check --diff[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.8.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.8.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.8.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.8.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.8.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.8.18/x64/lib
+##[endgroup]
+ERROR: /home/runner/work/optuna/optuna/optuna/study/_multi_objective.py Imports are incorrectly sorte
+...[middle omitted]...
+ctive.py:after	2023-12-22 12:42:07.977714
+@@ -1,13 +1,16 @@
+ from __future__ import annotations
+ 
+ from collections import defaultdict
+-from typing import List, Optional, Sequence
++from typing import List
++from typing import Optional
++from typing import Sequence
+ 
+ import numpy as np
+ 
+ import optuna
+ from optuna.study._study_direction import StudyDirection
+-from optuna.trial import FrozenTrial, TrialState
++from optuna.trial import FrozenTrial
++from optuna.trial import TrialState
+ 
+ 
+ def _get_pareto_front_trials_2d(
+Skipped 30 files
+##[error]Process completed with exit code 1.","- Root cause: isort reported “Imports are incorrectly sorted and/or formatted” and exited with code 1.
+- Failing step: `isort . --check --diff` on `optuna/study/_multi_objective.py`.
+- Run isort on the file, commit the reformatted imports, and rerun the check.",,,
+CIS-005,ci_summary::lca-ci-builds-repair::147::66e3eac4,lca-ci-builds-repair|<16KB,false,"##[group]Step: Python 3.8 ubuntu-latest/5_Run linting checks.txt
+##[group]Run scripts/check
+[36;1mscripts/check[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.8.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.8.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.8.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.8.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.8.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.8.18/x64/lib
+##[endgroup]
++ ./scripts/sync-versio
+...[middle omitted]...
+_DIR: /opt/hostedtoolcache/Python/3.11.7/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.7/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.7/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.7/x64/lib
+##[endgroup]
++ ./scripts/sync-version
++ ruff format --check --diff uvicorn tests
+66 files already formatted
++ mypy uvicorn tests
+tests/middleware/test_wsgi.py:53: error: List item 1 has incompatible type ""type[WSGIMiddleware]""; expected ""type[object]""  [list-item]
+Found 1 error in 1 file (checked 66 source files)
+##[error]Process completed with exit code 1.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIS-006,ci_summary::lca-ci-builds-repair::60::5fea24b4,lca-ci-builds-repair|<16KB,true,"##[group]Step: Run pyupgrade/5_🏃 Run the check (pyupgrade).txt
+##[group]Run pre-commit run --hook-stage manual pyupgrade --all-files --config .github/pre-commit-config.yaml
+[36;1mpre-commit run --hook-stage manual pyupgrade --all-files --config .github/pre-commit-config.yaml[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.6/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.6/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.6/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.6/x64
+  Python3_ROOT_DIR: /opt
+...[middle omitted]...
+: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.11.6/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.6/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.6/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.6/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.6/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.6/x64/lib
+##[endgroup]
+black....................................................................Failed
+- hook id: black
+- files were modified by this hook
+##[error]Process completed with exit code 1.","- **Root cause:** The code did not meet pyupgrade and Black formatting requirements; both hooks modified files and failed.
+- **Failed steps:** The pyupgrade and Black pre-commit checks. Pyupgrade rewrote `tests/repositories/test_get_hacs_json.py` and `tests/repositories/test_get_documentation.py`.
+- **Next action:** Run both hooks locally, review and commit their changes, then rerun CI.",,,
+CIS-007,ci_summary::lca-ci-builds-repair::164::30546595,lca-ci-builds-repair|>=16KB,true,"##[group]Step: Python 3.8 default/6_Run tox targets for 3.8.txt
+##[group]Run python -m tox
+[36;1mpython -m tox[0m
+shell: /usr/bin/script -q -e -c ""bash --noprofile --norc -eo pipefail {0}""
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.8.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.8.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.8.18/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.8.18/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.8.18/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.8.18/x64/lib
+##[endgroup]
+[1m[35
+...[middle omitted]...
+[32m330 passed[0m, [33m2 xfailed[0m, [33m2 xpassed[0m, [33m13 warnings[0m[31m in 5.48s[0m[31m =======[0m
+
+[1m[35mpy311-tests:[0m[31m exit 1 (6.08 seconds) /home/runner/work/khal/khal> py.test pid=1957[0m
+##[endgroup]
+[1m[35m.pkg:[0m[36m _exit[22m[2m>[0m python /opt/hostedtoolcache/Python/3.11.7/x64/lib/python3.11/site-packages/pyproject_api/_backend.py True setuptools.build_meta[0m
+[31m  py311-tests: FAIL code 1 (20.85=setup[14.77]+cmd[6.08] seconds)[39m
+[31m  evaluation failed :( (20.93 seconds)[39m
+[0m
+##[error]Process completed with exit code 1.","- CI’s tox run fails because Urwid raises `WidgetError`: the padded calendar widget “rendered (11 x 1) canvas when passed size (10,)!”
+- `Python 3.10 default/6_Run tox targets for 3.10.txt` and `Python 3.11 default/6_Run tox targets for 3.11.txt` fail on `tests/ui/test_editor.py::test_convert_to_date`.
+- Update `tests/ui/test_editor.py` to address the editor render’s width mismatch, then rerun `tests/ui/test_editor.py::test_convert_to_date` and t",,,
+CIS-008,ci_summary::logdx-ci::rust-compiletest-wasm-exceptions-asm-v2-001,logdx-ci|>=16KB,true,"﻿2026-05-06T19:22:25.6229519Z Current runner version: '2.334.0'
+2026-05-06T19:22:25.6264864Z ##[group]Runner Image Provisioner
+2026-05-06T19:22:25.6266268Z Hosted Compute Agent
+2026-05-06T19:22:25.6267246Z Version: 20260213.493
+2026-05-06T19:22:25.6268811Z Commit: 5c115507f6dd24b8de37d8bbe0bb4509d0cc0fa3
+2026-05-06T19:22:25.6270137Z Build Date: 2026-02-13T00:28:41Z
+2026-05-06T19:22:25.6271479Z Worker ID: {fa3257cb-4a82-4705-b30a-eebac7787117}
+2026-05-06T19:22:25.6272875Z Azure Region: northcentralus
+2026-05-06T19:22:25.6273927Z ##[endgroup]
+2026-05-06T19:22:25.6276987Z ##[group
+...[middle omitted]...
+work/rust/rust/.git/modules/src/tools/cargo/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-05-06T20:24:54.1452021Z [command]/usr/bin/git config --file /home/runner/work/rust/rust/.git/modules/src/tools/enzyme/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-05-06T20:24:54.1479950Z [command]/usr/bin/git config --file /home/runner/work/rust/rust/.git/modules/src/tools/rustc-perf/config --name-only --get-regexp ^includeIf\.gitdir:
+2026-05-06T20:24:54.1642638Z Cleaning up orphan processes
+2026-05-06T20:24:54.1893254Z Terminate orphan process: pid (2358) (python3)
+","- Bootstrap exited with code 1; the underlying error or failing assertion is not present in the reduced log.
+- Failing step: `try - test-various`, during the stage 2 test run targeting `wasm32-wasip1`. No specific failing test is shown.
+- Inspect the full log for the first failure or compiletest failure summary, then reproduce the identified test or build step for `wasm32-wasip1`.",,,
+CIS-009,ci_summary::lca-ci-builds-repair::111::be6949c5,lca-ci-builds-repair|>=16KB,true,"##[group]Step: build (3.5)/8_Run tests.txt
+##[group]Run make test
+[36;1mmake test[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.5.10/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.5.10/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.5.10/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.5.10/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.5.10/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.5.10/x64/lib
+##[endgroup]
+scripts/run_tests.py
+test_accumulate (test_config.TestConfig) ... ok
+test_apply (tes
+...[middle omitted]...
+ne 188, in test_names
+    self.assertEqual(expected, extr.__name__)
+AssertionError: 'HatenablogArchiveExtractor' != 'HatenaBlogArchiveExtractor'
+- HatenablogArchiveExtractor
+?       ^
++ HatenaBlogArchiveExtractor
+?       ^
+
+
+----------------------------------------------------------------------
+Ran 299 tests in 7.453s
+
+FAILED (failures=1, skipped=3)
+/etc/ssl/certs/ca-certificates.crt /etc/ssl/certs
+/etc/ssl/certs/ca-certificates.crt /etc/ssl/certs
+/etc/ssl/certs/ca-certificates.crt /etc/ssl/certs
+make: *** [Makefile:22: test] Error 1
+##[error]Process completed with exit code 2.","- The extractor naming assertion fails: `AssertionError: 'HatenablogArchiveExtractor' != 'HatenaBlogArchiveExtractor'`.
+- Failing test: `test_extractor.TestExtractorModule.test_names`, at `test/test_extractor.py:188`, during `make test`.
+- Rename `HatenaBlogArchiveExtractor` to `HatenablogArchiveExtractor`, update its references, and rerun `make test`.",,,
+CIS-010,ci_summary::lca-ci-builds-repair::171::2ab9e843,lca-ci-builds-repair|<16KB,false,"##[group]Run pre-commit/action@v3.0.0
+with:
+  extra_args: --all-files
+##[endgroup]
+##[group]Run python -m pip install pre-commit
+[36;1mpython -m pip install pre-commit[0m
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+Defaulting to user installation because normal site-packages is not writeable
+Collecting pre-commit
+  Downloading pre_commit-3.6.0-py2.py3-none-any.whl (204 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 204.0/204.0 KB 6.3 MB/s eta 0:00:00
+Collecting nodeenv>=0.11.1
+  Downloading nodeenv-1.8.0-py2.py3-none-any.whl (22 kB)
+Requirement a
+...[middle omitted]...
+2m- hook id: mypy[m
+[2m- exit code: 1[m
+
+libqtile/config.py:886: error: Statement is unreachable  [unreachable]
+libqtile/config.py:890: error: Statement is unreachable  [unreachable]
+libqtile/config.py:894: error: Statement is unreachable  [unreachable]
+libqtile/config.py:911: error: Statement is unreachable  [unreachable]
+libqtile/config.py:915: error: Statement is unreachable  [unreachable]
+Found 5 errors in 1 file (checked 179 source files)
+
+vulture..................................................................[42mPassed[m
+##[error]Process completed with exit code 1.",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIS-011,ci_summary::lca-ci-builds-repair::131::1168b924,lca-ci-builds-repair|>=16KB,true,"##[group]Step: checks (3.12, pylint)/4_Run check.txt
+##[group]Run pip install -U tox
+[36;1mpip install -U tox[0m
+[36;1mtox[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.12.0/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.0/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.0/x64
+  Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.0/x64
+  Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.0/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.0/x64/lib
+  TOXENV: pylint
+##[endgroup]
+Collecting tox
+  Downloa
+...[middle omitted]...
+rror: Too few arguments for ""build_from_crawler""  [call-arg]
+scrapy/crawler.py:112: error: Too few arguments for ""build_from_crawler""  [call-arg]
+Found 3 errors in 3 files (checked 333 source files)
+typing: exit 1 (8.99 seconds) /home/runner/work/scrapy/scrapy> mypy scrapy tests pid=1984
+.pkg: _exit> python /opt/hostedtoolcache/Python/3.8.18/x64/lib/python3.8/site-packages/pyproject_api/_backend.py True setuptools.build_meta __legacy__
+  typing: FAIL code 1 (25.59=setup[16.60]+cmd[8.99] seconds)
+  evaluation failed :( (25.71 seconds)
+##[error]Process completed with exit code 1.","- CI pipeline failed. Automated summary unavailable.
+- Please review the raw log for details.
+- Contact the DevOps team if the issue persists.",,,
+CIS-012,ci_summary::icpc25-gha::exp-05::9029612041,icpc25-gha|>=16KB,true,"##[group]Run docker/build-push-action@v2
+with:
+  push: true
+  tags: irisnet/irishub:latest
+  platforms: linux/amd64,linux/arm64
+  load: false
+  no-cache: false
+  pull: false
+  github-token: ***
+##[endgroup]
+##[warning]The `save-state` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+##[group]Docker info
+[command]/usr/bin/docker version
+Client: Docker Engine - Community
+ Version:           24.0.9
+ API version
+...[middle omitted]...
+ge: insufficient_scope: authorization failed
+#24 [auth] irisnet/irishub:pull,push token for registry-1.docker.io
+#24 DONE 0.0s
+------
+ > exporting to image:
+------
+ERROR: failed to solve: failed to push irisnet/irishub:latest: push access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed
+##[error]buildx failed with: ERROR: failed to solve: failed to push irisnet/irishub:latest: push access denied, repository does not exist or may require authorization: server message: insufficient_scope: authorization failed","- CI pipeline failed. Automated summary unavailable.
+- Please review the raw log for details.
+- Contact the DevOps team if the issue persists.",,,
+CIS-013,ci_summary::lca-ci-builds-repair::34::edaf59b6,lca-ci-builds-repair|<16KB,true,"##[group]Run yapf --diff --recursive ./ --exclude 'sky/skylet/ray_patches/**' \
+[36;1myapf --diff --recursive ./ --exclude 'sky/skylet/ray_patches/**' \[0m
+[36;1m    --exclude 'sky/skylet/providers/aws/**' \[0m
+[36;1m    --exclude 'sky/skylet/providers/gcp/**' \[0m
+[36;1m    --exclude 'sky/skylet/providers/azure/**' \[0m
+[36;1m    --exclude 'sky/skylet/providers/ibm/**'[0m
+shell: /usr/bin/bash -e {0}
+env:
+  pythonLocation: /opt/hostedtoolcache/Python/3.8.18/x64
+  PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.8.18/x64/lib/pkgconfig
+  Python_ROOT_DIR: /opt/hostedtoolca
+...[middle omitted]...
+8/x64
+  LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.8.18/x64/lib
+##[endgroup]
+--- ./sky/data/storage.py	(original)
++++ ./sky/data/storage.py	(reformatted)
+@@ -819,7 +819,7 @@
+         source = override_args.get('source', metadata.source)
+         name = override_args.get('name', metadata.storage_name)
+         # If the source is a list, it consists of local paths
+-        if not isinstance(source, list): 
++        if not isinstance(source, list):
+             if data_utils.is_cloud_store_url(source):
+                 name = None
+ 
+##[error]Process completed with exit code 1.","- **Root cause:** A trailing space violates YAPF formatting requirements.
+- **Failed step:** The YAPF formatting check flagged `sky/data/storage.py`, line 822.
+- **Next action:** Remove the trailing space or run YAPF, then rerun the pipeline.",,,
+CIS-014,ci_summary::logdx-ci::docbuild-hf-stress-001,logdx-ci|<16KB,false,"﻿2026-04-23T11:39:41.6799588Z Current runner version: '2.333.1'
+2026-04-23T11:39:41.6824455Z ##[group]Runner Image Provisioner
+2026-04-23T11:39:41.6825297Z Hosted Compute Agent
+2026-04-23T11:39:41.6825909Z Version: 20260415.520
+2026-04-23T11:39:41.6826456Z Commit: af089020f5f67b61ccc91db6c07980876c02bf7b
+2026-04-23T11:39:41.6827128Z Build Date: 2026-04-15T18:07:08Z
+2026-04-23T11:39:41.6827755Z Worker ID: {71599ba3-8698-4911-89a3-e3927cf095a8}
+2026-04-23T11:39:41.6828439Z Azure Region: northcentralus
+2026-04-23T11:39:41.6829002Z ##[endgroup]
+2026-04-23T11:39:41.6830853Z ##[group
+...[middle omitted]...
+failure"" == ""success"" || ""failure"" == ""skipped"" ]] && \[0m
+2026-04-23T11:39:41.8056687Z [36;1m   [[ ""skipped"" == ""success"" || ""skipped"" == ""skipped"" ]]; then[0m
+2026-04-23T11:39:41.8057493Z [36;1m  echo ""OK""[0m
+2026-04-23T11:39:41.8058178Z [36;1melse[0m
+2026-04-23T11:39:41.8058627Z [36;1m  exit 1[0m
+2026-04-23T11:39:41.8059139Z [36;1mfi[0m
+2026-04-23T11:39:41.8903281Z shell: /usr/bin/bash -e {0}
+2026-04-23T11:39:41.8904913Z ##[endgroup]
+2026-04-23T11:39:41.9444083Z ##[error]Process completed with exit code 1.
+2026-04-23T11:39:41.9582720Z Cleaning up orphan processes
+",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
+CIS-015,ci_summary::lca-ci-builds-repair::40::b94b7e71,lca-ci-builds-repair|<16KB,false,"##[group]Run paolorechia/pox@v1.0.1
+with:
+  tox_env: format_check
+##[endgroup]
+stdout: Defaulting to user installation because normal site-packages is not writeable
+
+stdout: Collecting tox
+
+stdout:   Downloading tox-4.11.4-py3-none-any.whl (153 kB)
+
+stdout:      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 154.0/154.0 KB 7.5 MB/s eta 0:00:00
+stdout: 
+
+stdout: Collecting colorama>=0.4.6
+
+stdout:   Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+
+stdout: Collecting pyproject-api>=1.6.1
+
+stdout:   Downloading pyproject_api-1.6.1-py3-none-any.whl (12 kB)
+
+stdout: Requirement alr
+...[middle omitted]...
+rmatted, 184 files would be left unchanged.
+
+stdout: format_check: exit 1 (4.00 seconds) /home/runner/work/beets/beets> black beets beetsplug test --check pid=1908
+
+stdout:   format_check: FAIL code 1 (7.58=setup[3.02]+cmd[0.55,4.00] seconds)
+  evaluation failed :( (7.66 seconds)
+
+child process exited with code 1
+##[warning]The `set-output` command is deprecated and will be disabled soon. Please upgrade to using Environment Files. For more information see: https://github.blog/changelog/2022-10-11-github-actions-deprecating-save-state-and-set-output-commands/
+##[error]Tox failed",[NO_STORED_DEV_OUTPUT — attach via --predictions-jsonl before annotating],,,
